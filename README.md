@@ -4,12 +4,10 @@ A public addon catalog for Aperture.
 
 ## Repository feed
 
-```text
-https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/repo.json
-```
+`https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/repo.json`
 
-## Upstream attribution
+Add this URL to your compatible app to use the LuNa addon catalog.
 
-This repository's initial addon catalog is based on the Aperture Addons project by Ayush ranjan. The upstream project is licensed under the MIT License; its copyright and license notice must be retained in redistributed copies.
+## Licensing
 
-Upstream: https://github.com/Ayush9942/Aperture-addons-
+Some upstream components are redistributed under the MIT License. The original copyright and license notice are preserved in [LICENSE](LICENSE).
