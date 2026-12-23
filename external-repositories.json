@@ -1,0 +1,55 @@
+{
+  "name": "LuNa External Repositories",
+  "description": "A directory of third-party addon and extension repositories that can be used with their supported apps. These are maintained independently from LuNa.",
+  "updatedAt": "2026-12-23",
+  "repositories": [
+    {
+      "id": "zangetsu-spyou",
+      "name": "Zangetsu Providers",
+      "platform": "Zangetsu",
+      "maintainer": "Spyou",
+      "description": "A provider repository for Zangetsu. Its index currently lists anime and movie sources, including AniEmbed, AniKoto, 4K HDHub, UHD Movies, HDHub4u, HiAnime, VegaMovies, MultiMovies, AnimeCube, TorBox and Kartoons.",
+      "repositoryUrl": "https://github.com/Spyou/zangetsu-providers",
+      "manifestUrl": "https://raw.githubusercontent.com/Spyou/zangetsu-providers/main/index.json",
+      "installGuide": "In Zangetsu, open Settings → Sources → Add repo and paste the manifest URL.",
+      "type": "Direct manifest",
+      "notes": "The source list and versions are controlled by the upstream maintainer and may change."
+    },
+    {
+      "id": "nuvio-plugin-library",
+      "name": "Nuvio Plugin Library",
+      "platform": "Nuvio",
+      "maintainer": "Community plugin developers",
+      "description": "A community plugin directory for Nuvio, with Nuvio-only plugins as well as Stremio-compatible addons and CloudStream extensions.",
+      "websiteUrl": "https://nuvioplugin.com/",
+      "installGuide": "Browse the library, choose a plugin or repository, and follow its listed install instructions in Nuvio.",
+      "type": "Plugin directory",
+      "notes": "This is a website/catalog, not a single repository manifest URL. Individual plugins and repositories have their own maintainers."
+    },
+    {
+      "id": "stremio-addons-directory",
+      "name": "Stremio Addons",
+      "platform": "Stremio",
+      "maintainer": "Community-maintained directory",
+      "description": "A community-maintained catalog for discovering Stremio addons. Addons are listed individually with their own manifest URLs.",
+      "websiteUrl": "https://stremio-addons.net/",
+      "documentationUrl": "https://docs.stremio-addons.net/",
+      "installGuide": "Open an addon listing, copy its manifest URL, then add it in Stremio using Addons → Install addon.",
+      "type": "Addon directory",
+      "notes": "This is a discovery catalog, not one universal addon manifest. It is not affiliated with Stremio."
+    },
+    {
+      "id": "cloudstream-official-extensions",
+      "name": "CloudStream Extensions",
+      "platform": "CloudStream",
+      "maintainer": "recloudstream",
+      "description": "The CloudStream providers repository maintained by the CloudStream project. Its repository manifest points to the published plugin list.",
+      "repositoryUrl": "https://github.com/recloudstream/extensions",
+      "manifestUrl": "https://raw.githubusercontent.com/recloudstream/extensions/master/repo.json",
+      "pluginListUrl": "https://raw.githubusercontent.com/recloudstream/extensions/builds/plugins.json",
+      "installGuide": "Add the repository manifest URL in CloudStream's repository/extension management screen.",
+      "type": "Direct repository manifest",
+      "notes": "The repo.json manifest references the generated plugins.json list; available extensions are maintained upstream."
+    }
+  ]
+}
