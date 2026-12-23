@@ -1,7 +1,7 @@
 {
   "id": "com.luna.addons",
   "name": "LuNa Addons",
-  "description": "Community addon catalog for Aperture.",
+  "description": "Community addon catalog for LuNa.",
   "version": "1.0",
   "manifestVersion": 1,
   "url": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/repo.json",
