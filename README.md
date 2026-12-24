@@ -28,20 +28,6 @@ Playback, subtitles, downloads and availability depend on each provider. Sources
 
 These are independent third-party projects. They are listed here for convenience; they are **not part of the LuNa feed** and are maintained by their respective developers or communities.
 
-### LuNa Provider — Separate Add-on Repository
-
-A separate repository with the same LuNa-compatible addon format, maintained under the LuNa name.
-
-Repository: https://github.com/zkLuckyX/LuNa-Provider
-
-Add this repository in LuNa under **Addons & Repos → Add Repo**:
-
-```text
-https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/repo.json
-```
-
-It has its own `repo.json` index and locally hosted manifests, provider scripts and logos. It is separate from this main feed, but uses the same LuNa addon format.
-
 ### Zangetsu Providers — by Spyou
 
 A provider repository for the Zangetsu app. Its current index includes anime and movie sources such as AniEmbed, AniKoto, HiAnime, 4K HDHub, UHD Movies, HDHub4u, VegaMovies, MultiMovies, AnimeCube, TorBox and Kartoons.
