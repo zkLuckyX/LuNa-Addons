@@ -1,20 +1,8 @@
 {
   "name": "LuNa External Repositories",
   "description": "A directory of third-party addon and extension repositories that can be used with their supported apps. These are maintained independently from LuNa.",
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-23",
   "repositories": [
-    {
-      "id": "luna-provider",
-      "name": "LuNa Provider",
-      "platform": "LuNa",
-      "maintainer": "zkLuckyX",
-      "description": "A separate LuNa-compatible addon repository for movies, series and anime. Uses the same repo.json format as the main LuNa addon feed.",
-      "repositoryUrl": "https://github.com/zkLuckyX/LuNa-Provider",
-      "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/repo.json",
-      "installGuide": "In LuNa, open Addons & Repos → Add Repo and paste the repo.json URL.",
-      "type": "Direct repository manifest",
-      "notes": "Separate LuNa addon feed. It is compatible with LuNa's current addon repository loader; stream availability remains dependent on each third-party source."
-    },
     {
       "id": "zangetsu-spyou",
       "name": "Zangetsu Providers",
