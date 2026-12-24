@@ -1,6 +1,6 @@
 # LuNa Addons
 
-A collection of addons for LuNa, along with a small directory of useful third-party repositories for other streaming apps.
+A community addon catalog for LuNa, with a few useful links to independent addon projects for other apps.
 
 ## LuNa repository
 
@@ -10,7 +10,7 @@ Copy this URL and add it in LuNa:
 https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/repo.json
 ```
 
-The LuNa feed currently contains six addons:
+The LuNa feed currently contains seven addons:
 
 - **MovieBox** — movie and series discovery with direct playback, subtitles and skip-segment support where available.
 - **Ani.pm** — anime discovery and embedded playback, with episode lookup and opening/ending skip timings.
@@ -18,6 +18,9 @@ The LuNa feed currently contains six addons:
 - **MultiMovies** — Hindi-focused movie and series source.
 - **4K HDHub** — movie and series source with a focus on higher-quality releases.
 - **VegaMovies** — Hindi-focused movie and series source.
+- **Hicine** — movie and series discovery with season and episode listings, stream links and skip timings.
+
+Hicine's manifest and provider files are hosted in this repository under `addons/hicine/`, so LuNa uses links from this repository rather than pointing to the original Aperture file paths. The upstream implementation's MIT license notice is retained in `LICENSE`.
 
 Playback, subtitles, downloads and availability depend on each provider. Sources can change or go offline without notice.
 
