@@ -1,8 +1,20 @@
 {
   "name": "LuNa External Repositories",
   "description": "A directory of third-party addon and extension repositories that can be used with their supported apps. These are maintained independently from LuNa.",
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-25",
   "repositories": [
+    {
+      "id": "luna-provider-vega-alternative",
+      "name": "LuNa Provider — Vega Alternative",
+      "platform": "Vega",
+      "maintainer": "zkLuckyX (LuNa maintenance)",
+      "description": "A separate LuNa-branded provider collection for Vega, based on Zenda-Cross/vega-providers. Original provider implementations remain attributed to their upstream authors.",
+      "repositoryUrl": "https://github.com/zkLuckyX/LuNa-Provider",
+      "manifestUrl": "https://cdn.jsdelivr.net/gh/zkLuckyX/LuNa-Provider@main/manifest.json",
+      "installGuide": "In Vega, open Add Source and paste the manifest URL.",
+      "type": "Vega provider manifest",
+      "notes": "Separate alternative repository. It is not part of LuNa's Aperture repo.json feed and is not directly compatible with LuNa's current Addons & Repos screen. Upstream attribution is preserved."
+    },
     {
       "id": "zangetsu-spyou",
       "name": "Zangetsu Providers",
