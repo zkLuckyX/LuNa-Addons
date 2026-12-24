@@ -28,19 +28,19 @@ Playback, subtitles, downloads and availability depend on each provider. Sources
 
 These are independent third-party projects. They are listed here for convenience; they are **not part of the LuNa feed** and are maintained by their respective developers or communities.
 
-### LuNa Provider — Vega Alternative
+### LuNa Provider — Separate Add-on Repository
 
-A separate provider collection maintained under the LuNa name for the **Vega app**. It is a community alternative based on the provider work from [Zenda-Cross/vega-providers](https://github.com/Zenda-Cross/vega-providers), with LuNa-specific packaging and maintenance by zkLuckyX. Original provider authorship and attribution are preserved in the repository.
+A separate repository with the same LuNa-compatible addon format, maintained under the LuNa name.
 
 Repository: https://github.com/zkLuckyX/LuNa-Provider
 
-Add this manifest in Vega's **Add Source** screen:
+Add this repository in LuNa under **Addons & Repos → Add Repo**:
 
 ```text
-https://cdn.jsdelivr.net/gh/zkLuckyX/LuNa-Provider@main/manifest.json
+https://raw.githubusercontent.com/zkLuckyX/LuNa-Provider/main/repo.json
 ```
 
-**Compatibility note:** This is a Vega provider manifest, not an Aperture `repo.json` feed. It does not install directly through LuNa's current Addons & Repos screen.
+It has its own `repo.json` index and locally hosted manifests, provider scripts and logos. It is separate from this main feed, but uses the same LuNa addon format.
 
 ### Zangetsu Providers — by Spyou
 
