@@ -7,7 +7,7 @@
   "ecosystem": "aperture",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hicine",
   "websiteUrl": "https://hicine.one",
-  "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hicine/logo.svg",
+  "logoUrl": "https://raw.githubusercontent.com/Ayush9942/Aperture-addons-/main/addons/hicine/logo.png",
   "capabilities": [
     "catalog",
     "meta",
@@ -30,7 +30,7 @@
       "url": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hicine/provider.js",
       "format": "js",
       "scriptFormat": "zangetsu",
-      "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hicine/logo.svg",
+      "logo": "https://raw.githubusercontent.com/Ayush9942/Aperture-addons-/main/addons/hicine/logo.png",
       "description": "Movies, series and anime catalog from hicine.one with direct R2/Pixeldrain stream resolution and skip timings.",
       "enabled": true,
       "isNsfw": false
