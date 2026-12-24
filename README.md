@@ -28,6 +28,20 @@ Playback, subtitles, downloads and availability depend on each provider. Sources
 
 These are independent third-party projects. They are listed here for convenience; they are **not part of the LuNa feed** and are maintained by their respective developers or communities.
 
+### LuNa Provider — Vega Alternative
+
+A separate provider collection maintained under the LuNa name for the **Vega app**. It is a community alternative based on the provider work from [Zenda-Cross/vega-providers](https://github.com/Zenda-Cross/vega-providers), with LuNa-specific packaging and maintenance by zkLuckyX. Original provider authorship and attribution are preserved in the repository.
+
+Repository: https://github.com/zkLuckyX/LuNa-Provider
+
+Add this manifest in Vega's **Add Source** screen:
+
+```text
+https://cdn.jsdelivr.net/gh/zkLuckyX/LuNa-Provider@main/manifest.json
+```
+
+**Compatibility note:** This is a Vega provider manifest, not an Aperture `repo.json` feed. It does not install directly through LuNa's current Addons & Repos screen.
+
 ### Zangetsu Providers — by Spyou
 
 A provider repository for the Zangetsu app. Its current index includes anime and movie sources such as AniEmbed, AniKoto, HiAnime, 4K HDHub, UHD Movies, HDHub4u, VegaMovies, MultiMovies, AnimeCube, TorBox and Kartoons.
