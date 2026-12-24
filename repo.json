@@ -242,7 +242,7 @@
       "description": "Movies, series and anime catalog with season and episode listings, direct stream resolution and skip timings.",
       "type": "PROVIDER_REPO",
       "ecosystem": "aperture",
-      "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hicine/logo.svg",
+      "logoUrl": "https://raw.githubusercontent.com/Ayush9942/Aperture-addons-/main/addons/hicine/logo.png",
       "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hicine/manifest.json",
       "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hicine/provider.js",
       "languages": [
