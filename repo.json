@@ -2,12 +2,12 @@
   "id": "com.luna.addons",
   "name": "LuNa Addons",
   "description": "Official LuNa addon catalog for movies, series and anime, maintained by zkLuckyX.",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "manifestVersion": 1,
   "url": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/repo.json",
   "website": "https://github.com/zkLuckyX/LuNa-Addons",
   "generatedAt": "2026-12-25",
-  "count": 8,
+  "count": 7,
   "addons": [
     {
       "slug": "anipm-redesign",
@@ -20,8 +20,17 @@
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/anipm-redesign/logo.png",
       "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/anipm-redesign/manifest.json",
       "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/anipm-redesign/provider.js",
-      "languages": ["en"],
-      "capabilities": ["catalog", "meta", "stream", "providers", "subtitles", "skip_segments"],
+      "languages": [
+        "en"
+      ],
+      "capabilities": [
+        "catalog",
+        "meta",
+        "stream",
+        "providers",
+        "subtitles",
+        "skip_segments"
+      ],
       "supportsDirectDownload": true
     },
     {
@@ -35,8 +44,16 @@
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/fourkhdhub/logo.png",
       "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/fourkhdhub/manifest.json",
       "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/fourkhdhub/provider.js",
-      "languages": ["en"],
-      "capabilities": ["catalog", "meta", "stream", "providers", "skip_segments"],
+      "languages": [
+        "en"
+      ],
+      "capabilities": [
+        "catalog",
+        "meta",
+        "stream",
+        "providers",
+        "skip_segments"
+      ],
       "supportsDirectDownload": true
     },
     {
@@ -50,8 +67,17 @@
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hdhub4u/logo.png",
       "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hdhub4u/manifest.json",
       "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hdhub4u/provider.js",
-      "languages": ["en", "hi"],
-      "capabilities": ["catalog", "meta", "stream", "providers", "skip_segments"],
+      "languages": [
+        "en",
+        "hi"
+      ],
+      "capabilities": [
+        "catalog",
+        "meta",
+        "stream",
+        "providers",
+        "skip_segments"
+      ],
       "supportsDirectDownload": true
     },
     {
@@ -65,23 +91,17 @@
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hicine/logo.png",
       "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hicine/manifest.json",
       "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hicine/provider.js",
-      "languages": ["en", "hi"],
-      "capabilities": ["catalog", "meta", "stream", "providers", "skip_segments"],
-      "supportsDirectDownload": true
-    },
-    {
-      "slug": "moviebox",
-      "id": "com.luna.addon.moviebox",
-      "name": "MovieBox",
-      "version": "1.2",
-      "description": "MovieBox catalog and direct stream integration with subtitle caption support.",
-      "type": "REST_DIRECT",
-      "ecosystem": "luna",
-      "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/moviebox/logo.png",
-      "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/moviebox/manifest.json",
-      "providerUrl": null,
-      "languages": ["multi"],
-      "capabilities": ["search", "detail", "direct_stream", "subtitles", "skip_segments"],
+      "languages": [
+        "en",
+        "hi"
+      ],
+      "capabilities": [
+        "catalog",
+        "meta",
+        "stream",
+        "providers",
+        "skip_segments"
+      ],
       "supportsDirectDownload": true
     },
     {
@@ -95,8 +115,17 @@
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/moviebox-redesign/logo.png",
       "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/moviebox-redesign/manifest.json",
       "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/moviebox-redesign/provider.js",
-      "languages": ["en"],
-      "capabilities": ["catalog", "meta", "stream", "providers", "subtitles", "skip_segments"],
+      "languages": [
+        "en"
+      ],
+      "capabilities": [
+        "catalog",
+        "meta",
+        "stream",
+        "providers",
+        "subtitles",
+        "skip_segments"
+      ],
       "supportsDirectDownload": true
     },
     {
@@ -110,8 +139,16 @@
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/multimovies/logo.png",
       "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/multimovies/manifest.json",
       "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/multimovies/provider.js",
-      "languages": ["hi"],
-      "capabilities": ["catalog", "meta", "stream", "providers", "skip_segments"],
+      "languages": [
+        "hi"
+      ],
+      "capabilities": [
+        "catalog",
+        "meta",
+        "stream",
+        "providers",
+        "skip_segments"
+      ],
       "supportsDirectDownload": true
     },
     {
@@ -125,8 +162,16 @@
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/vegamovies/logo.png",
       "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/vegamovies/manifest.json",
       "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/vegamovies/provider.js",
-      "languages": ["hi"],
-      "capabilities": ["catalog", "meta", "stream", "providers", "skip_segments"],
+      "languages": [
+        "hi"
+      ],
+      "capabilities": [
+        "catalog",
+        "meta",
+        "stream",
+        "providers",
+        "skip_segments"
+      ],
       "supportsDirectDownload": true
     }
   ]

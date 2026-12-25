@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-25",
-  "count": 8,
+  "count": 7,
   "addons": [
     {
       "slug": "anipm-redesign",
@@ -128,38 +128,6 @@
       "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hicine/manifest.json",
       "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hicine/provider.js",
       "rawUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hicine/manifest.json"
-    },
-    {
-      "slug": "moviebox",
-      "id": "com.luna.addon.moviebox",
-      "name": "MovieBox",
-      "version": "1.2",
-      "description": "MovieBox catalog and direct MP4/HLS/DASH streams with subtitle caption support.",
-      "type": "REST_DIRECT",
-      "ecosystem": "luna",
-      "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/moviebox",
-      "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/moviebox/logo.png",
-      "providersCount": 0,
-      "types": [
-        "movie",
-        "series"
-      ],
-      "languages": [
-        "multi"
-      ],
-      "capabilities": [
-        "search",
-        "detail",
-        "direct_stream",
-        "subtitles",
-        "skip_segments"
-      ],
-      "safetyParam": null,
-      "supportsDirectDownload": true,
-      "manifestPath": "addons/moviebox/manifest.json",
-      "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/moviebox/manifest.json",
-      "providerUrl": null,
-      "rawUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/moviebox/manifest.json"
     },
     {
       "slug": "moviebox-redesign",

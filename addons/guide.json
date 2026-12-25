@@ -1,16 +1,4 @@
 {
-  "moviebox": {
-    "bestFor": [
-      "Movies",
-      "Web Series",
-      "Anime",
-      "TV Shows"
-    ],
-    "status": "live",
-    "language": "Multi-language",
-    "summary": "Direct MP4, HLS and DASH playback with subtitle captions and skip timings.",
-    "playback": "Direct stream + skip timings (offline download supported)"
-  },
   "hdhub4u": {
     "bestFor": [
       "Movies",
