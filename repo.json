@@ -1,25 +1,75 @@
 {
   "id": "com.luna.addons",
   "name": "LuNa Addons",
-  "description": "Official LuNa addon catalog for movies, series and anime, maintained by zkLuckyX.",
-  "version": "1.0.5",
+  "description": "Official LuNa addon catalog for movies, series, anime and live sports, maintained by zkLuckyX.",
+  "version": "1.0.6",
   "manifestVersion": 1,
   "url": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/repo.json",
   "website": "https://github.com/zkLuckyX/LuNa-Addons",
   "generatedAt": "2026-12-25",
-  "count": 7,
+  "count": 8,
   "addons": [
     {
-      "slug": "anipm-redesign",
-      "id": "com.luna.addon.anipm-redesign",
-      "name": "Anipm Redesign",
+      "slug": "hicine",
+      "id": "com.luna.addon.hicine",
+      "name": "Hicine",
       "version": "1.4",
-      "description": "Anime catalog with season-grouped episodes, direct playback, subtitles and AniSkip timings.",
+      "description": "Movies, series and anime catalog from hicine.one with full season/episode lists, direct R2/Pixeldrain streams, and skip timings.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
-      "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/anipm-redesign/logo.png",
-      "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/anipm-redesign/manifest.json",
-      "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/anipm-redesign/provider.js",
+      "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hicine/logo.png",
+      "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hicine/manifest.json",
+      "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hicine/provider.js",
+      "types": [
+        "movie",
+        "series"
+      ],
+      "languages": [
+        "en",
+        "hi"
+      ],
+      "capabilities": [
+        "catalog",
+        "meta",
+        "stream",
+        "providers",
+        "skip_segments"
+      ],
+      "supportsDirectDownload": true,
+      "safetyParam": null,
+      "skipTimings": {
+        "provider": "theintrodb",
+        "baseUrl": "https://api.theintrodb.org/v4",
+        "pathTemplate": "/media?tmdb_id={tmdbId}&season={season}&episode={episode}",
+        "moviePathTemplate": "/media?tmdb_id={tmdbId}",
+        "idSource": "tmdbId",
+        "fallback": {
+          "provider": "introdb",
+          "baseUrl": "https://api.introdb.app",
+          "pathTemplate": "/segments?imdb_id={imdbId}&season={season}&episode={episode}",
+          "moviePathTemplate": "/segments?imdb_id={imdbId}&is_movie=true",
+          "idSource": "imdbId"
+        }
+      },
+      "bytes": 1835,
+      "format": "js",
+      "scriptFormat": "zangetsu"
+    },
+    {
+      "slug": "moviebox-redesign",
+      "id": "com.luna.addon.moviebox-redesign",
+      "name": "MovieBox Redesign",
+      "version": "1.3",
+      "description": "MovieBox provider with full home rows, search, multi-season episode lists, direct MP4/HLS/DASH streams, subtitles, and skip timings.",
+      "type": "PROVIDER_REPO",
+      "ecosystem": "luna",
+      "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/moviebox-redesign/logo.png",
+      "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/moviebox-redesign/manifest.json",
+      "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/moviebox-redesign/provider.js",
+      "types": [
+        "movie",
+        "series"
+      ],
       "languages": [
         "en"
       ],
@@ -31,19 +81,39 @@
         "subtitles",
         "skip_segments"
       ],
-      "supportsDirectDownload": true
+      "supportsDirectDownload": true,
+      "safetyParam": null,
+      "skipTimings": {
+        "provider": "theintrodb",
+        "baseUrl": "https://api.theintrodb.org/v4",
+        "pathTemplate": "/media?tmdb_id={tmdbId}&season={season}&episode={episode}",
+        "moviePathTemplate": "/media?tmdb_id={tmdbId}",
+        "idSource": "tmdbId",
+        "fallback": {
+          "provider": "introdb",
+          "baseUrl": "https://api.introdb.app",
+          "pathTemplate": "/segments?imdb_id={imdbId}&season={season}&episode={episode}",
+          "moviePathTemplate": "/segments?imdb_id={imdbId}&is_movie=true",
+          "idSource": "imdbId"
+        }
+      },
+      "bytes": 1898,
+      "format": "js"
     },
     {
-      "slug": "fourkhdhub",
-      "id": "com.luna.addon.fourkhdhub",
-      "name": "4K HDHub",
+      "slug": "anipm-redesign",
+      "id": "com.luna.addon.anipm-redesign",
+      "name": "Anipm Redesign",
       "version": "1.4",
-      "description": "Movie and series provider focused on higher-quality releases.",
+      "description": "Anime catalog from anipm.pk with season-grouped episodes, direct HLS/MP4 playback, subtitles, and AniSkip OP/ED timings.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
-      "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/fourkhdhub/logo.png",
-      "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/fourkhdhub/manifest.json",
-      "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/fourkhdhub/provider.js",
+      "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/anipm-redesign/logo.png",
+      "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/anipm-redesign/manifest.json",
+      "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/anipm-redesign/provider.js",
+      "types": [
+        "anime"
+      ],
       "languages": [
         "en"
       ],
@@ -52,69 +122,70 @@
         "meta",
         "stream",
         "providers",
+        "subtitles",
         "skip_segments"
       ],
-      "supportsDirectDownload": true
+      "supportsDirectDownload": true,
+      "safetyParam": null,
+      "skipTimings": {
+        "provider": "aniskip",
+        "baseUrl": "https://api.aniskip.com/v2",
+        "pathTemplate": "/skip-times/{malId}/{episode}?types[]=op&types[]=ed&episodeLength=0",
+        "idSource": "malId"
+      },
+      "bytes": 1668,
+      "format": "js"
+    },
+    {
+      "slug": "matchdekho",
+      "id": "com.luna.addon.matchdekho",
+      "name": "Match Dekho",
+      "version": "1.2",
+      "description": "Live cricket and football streams from matchdekho.in with per-match channel pickers and HLS/DASH source resolution.",
+      "type": "PROVIDER_REPO",
+      "ecosystem": "luna",
+      "logoUrl": "https://imgh.in/host/bfpz0q",
+      "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/matchdekho/manifest.json",
+      "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/matchdekho/provider.js",
+      "types": [
+        "sports"
+      ],
+      "languages": [
+        "en"
+      ],
+      "capabilities": [
+        "catalog",
+        "meta",
+        "stream",
+        "providers"
+      ],
+      "supportsDirectDownload": false,
+      "safetyParam": null,
+      "skipTimings": null,
+      "bytes": 1213,
+      "catalogs": [
+        {
+          "type": "sports",
+          "id": "live_matches",
+          "name": "Live Matches"
+        }
+      ],
+      "format": "js"
     },
     {
       "slug": "hdhub4u",
       "id": "com.luna.addon.hdhub4u",
       "name": "HDHub4u",
       "version": "1.5",
-      "description": "English and Hindi movie and series provider.",
+      "description": "Movies & Series streaming provider (English). Extended addon support.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hdhub4u/logo.png",
       "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hdhub4u/manifest.json",
       "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hdhub4u/provider.js",
-      "languages": [
-        "en",
-        "hi"
+      "types": [
+        "movie"
       ],
-      "capabilities": [
-        "catalog",
-        "meta",
-        "stream",
-        "providers",
-        "skip_segments"
-      ],
-      "supportsDirectDownload": true
-    },
-    {
-      "slug": "hicine",
-      "id": "com.luna.addon.hicine",
-      "name": "Hicine",
-      "version": "1.4",
-      "description": "Movies, series and anime catalog with season and episode listings, playback and skip timings.",
-      "type": "PROVIDER_REPO",
-      "ecosystem": "luna",
-      "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hicine/logo.png",
-      "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hicine/manifest.json",
-      "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hicine/provider.js",
-      "languages": [
-        "en",
-        "hi"
-      ],
-      "capabilities": [
-        "catalog",
-        "meta",
-        "stream",
-        "providers",
-        "skip_segments"
-      ],
-      "supportsDirectDownload": true
-    },
-    {
-      "slug": "moviebox-redesign",
-      "id": "com.luna.addon.moviebox-redesign",
-      "name": "MovieBox Redesign",
-      "version": "1.2",
-      "description": "MovieBox provider with home rows, multi-season episodes, streams, subtitles and skip timings.",
-      "type": "PROVIDER_REPO",
-      "ecosystem": "luna",
-      "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/moviebox-redesign/logo.png",
-      "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/moviebox-redesign/manifest.json",
-      "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/moviebox-redesign/provider.js",
       "languages": [
         "en"
       ],
@@ -123,22 +194,42 @@
         "meta",
         "stream",
         "providers",
-        "subtitles",
         "skip_segments"
       ],
-      "supportsDirectDownload": true
+      "supportsDirectDownload": true,
+      "safetyParam": null,
+      "skipTimings": {
+        "provider": "theintrodb",
+        "baseUrl": "https://api.theintrodb.org/v4",
+        "pathTemplate": "/media?tmdb_id={tmdbId}&season={season}&episode={episode}",
+        "moviePathTemplate": "/media?tmdb_id={tmdbId}",
+        "idSource": "tmdbId",
+        "fallback": {
+          "provider": "introdb",
+          "baseUrl": "https://api.introdb.app",
+          "pathTemplate": "/segments?imdb_id={imdbId}&season={season}&episode={episode}",
+          "moviePathTemplate": "/segments?imdb_id={imdbId}&is_movie=true",
+          "idSource": "imdbId"
+        }
+      },
+      "bytes": 1673,
+      "format": "js",
+      "scriptFormat": "zangetsu"
     },
     {
       "slug": "multimovies",
       "id": "com.luna.addon.multimovies",
       "name": "MultiMovies",
       "version": "1.3",
-      "description": "Hindi-focused movie and series provider.",
+      "description": "Movies & Series streaming provider (Hindi). Extended addon support.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/multimovies/logo.png",
       "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/multimovies/manifest.json",
       "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/multimovies/provider.js",
+      "types": [
+        "movie"
+      ],
       "languages": [
         "hi"
       ],
@@ -149,19 +240,84 @@
         "providers",
         "skip_segments"
       ],
-      "supportsDirectDownload": true
+      "supportsDirectDownload": true,
+      "safetyParam": null,
+      "skipTimings": {
+        "provider": "theintrodb",
+        "baseUrl": "https://api.theintrodb.org/v4",
+        "pathTemplate": "/media?tmdb_id={tmdbId}&season={season}&episode={episode}",
+        "moviePathTemplate": "/media?tmdb_id={tmdbId}",
+        "idSource": "tmdbId",
+        "fallback": {
+          "provider": "introdb",
+          "baseUrl": "https://api.introdb.app",
+          "pathTemplate": "/segments?imdb_id={imdbId}&season={season}&episode={episode}",
+          "moviePathTemplate": "/segments?imdb_id={imdbId}&is_movie=true",
+          "idSource": "imdbId"
+        }
+      },
+      "bytes": 1701,
+      "format": "js",
+      "scriptFormat": "zangetsu"
+    },
+    {
+      "slug": "fourkhdhub",
+      "id": "com.luna.addon.fourkhdhub",
+      "name": "4K HDHub",
+      "version": "1.4",
+      "description": "Movies & Series streaming provider (English). Extended addon support.",
+      "type": "PROVIDER_REPO",
+      "ecosystem": "luna",
+      "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/fourkhdhub/logo.png",
+      "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/fourkhdhub/manifest.json",
+      "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/fourkhdhub/provider.js",
+      "types": [
+        "movie"
+      ],
+      "languages": [
+        "en"
+      ],
+      "capabilities": [
+        "catalog",
+        "meta",
+        "stream",
+        "providers",
+        "skip_segments"
+      ],
+      "supportsDirectDownload": true,
+      "safetyParam": null,
+      "skipTimings": {
+        "provider": "theintrodb",
+        "baseUrl": "https://api.theintrodb.org/v4",
+        "pathTemplate": "/media?tmdb_id={tmdbId}&season={season}&episode={episode}",
+        "moviePathTemplate": "/media?tmdb_id={tmdbId}",
+        "idSource": "tmdbId",
+        "fallback": {
+          "provider": "introdb",
+          "baseUrl": "https://api.introdb.app",
+          "pathTemplate": "/segments?imdb_id={imdbId}&season={season}&episode={episode}",
+          "moviePathTemplate": "/segments?imdb_id={imdbId}&is_movie=true",
+          "idSource": "imdbId"
+        }
+      },
+      "bytes": 1693,
+      "format": "js",
+      "scriptFormat": "zangetsu"
     },
     {
       "slug": "vegamovies",
       "id": "com.luna.addon.vegamovies",
       "name": "VegaMovies",
       "version": "1.4",
-      "description": "Hindi and dual-audio movie and series provider.",
+      "description": "Movies & Series streaming provider (Hindi). Extended addon support.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/vegamovies/logo.png",
       "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/vegamovies/manifest.json",
       "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/vegamovies/provider.js",
+      "types": [
+        "movie"
+      ],
       "languages": [
         "hi"
       ],
@@ -172,7 +328,25 @@
         "providers",
         "skip_segments"
       ],
-      "supportsDirectDownload": true
+      "supportsDirectDownload": true,
+      "safetyParam": null,
+      "skipTimings": {
+        "provider": "theintrodb",
+        "baseUrl": "https://api.theintrodb.org/v4",
+        "pathTemplate": "/media?tmdb_id={tmdbId}&season={season}&episode={episode}",
+        "moviePathTemplate": "/media?tmdb_id={tmdbId}",
+        "idSource": "tmdbId",
+        "fallback": {
+          "provider": "introdb",
+          "baseUrl": "https://api.introdb.app",
+          "pathTemplate": "/segments?imdb_id={imdbId}&season={season}&episode={episode}",
+          "moviePathTemplate": "/segments?imdb_id={imdbId}&is_movie=true",
+          "idSource": "imdbId"
+        }
+      },
+      "bytes": 1693,
+      "format": "js",
+      "scriptFormat": "zangetsu"
     }
   ]
 }

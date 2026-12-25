@@ -1,0 +1,368 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/zkLuckyX/LuNa-Addons/schemas/addon-manifest.schema.json",
+  "title": "LuNa Declarative Addon Manifest",
+  "description": "Schema for LuNa addon manifests and provider repository entries.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "type",
+    "baseUrl"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 80,
+      "pattern": "^[A-Za-z0-9._-]{3,80}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "default": "1.0.0"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 240,
+      "default": ""
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "REST_EMBED",
+        "REST_DIRECT",
+        "PROVIDER_REPO"
+      ]
+    },
+    "ecosystem": {
+      "type": "string",
+      "maxLength": 32
+    },
+    "baseUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://[^\\s]+$"
+    },
+    "websiteUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^(https://[^\\s]+)?$"
+    },
+    "logoUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^(https://[^\\s]+)?$"
+    },
+    "capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      }
+    },
+    "types": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32
+      }
+    },
+    "catalogs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "id",
+          "name"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        }
+      }
+    },
+    "providers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^(https://[^\\s]+)?$"
+          },
+          "format": {
+            "type": "string",
+            "maxLength": 24
+          },
+          "scriptFormat": {
+            "type": "string",
+            "maxLength": 24
+          },
+          "logo": {
+            "type": "string",
+            "pattern": "^(https://[^\\s]+)?$"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "isNsfw": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "isNsfw": {
+      "type": "boolean",
+      "default": false
+    },
+    "safetyParam": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "query",
+        "safeValue"
+      ],
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "safeValue": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      }
+    },
+    "endpoints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "homePath": {
+          "type": "string",
+          "pattern": "^(/.*)?$"
+        },
+        "searchPath": {
+          "type": "string",
+          "pattern": "^(/.*)?$"
+        },
+        "detailPath": {
+          "type": "string",
+          "pattern": "^(/.*)?$"
+        },
+        "streamPath": {
+          "type": "string",
+          "pattern": "^(/.*)?$"
+        },
+        "lookupPath": {
+          "type": "string",
+          "pattern": "^(/.*)?$"
+        },
+        "embedSdkUrl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(https://[^\\s]+)?$"
+        },
+        "embedPageTemplate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(https://[^\\s]+)?$"
+        }
+      }
+    },
+    "requestHeaders": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "playHeaders": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "streamHeaders": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "defaultReferer": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "pattern": "^(https://[^\\s]+)?$"
+    },
+    "defaultOrigin": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "pattern": "^(https://[^\\s]+)?$"
+    },
+    "detailPathParam": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "default": "detailPath"
+    },
+    "appendHostParam": {
+      "type": "boolean",
+      "default": false
+    },
+    "allowedEmbedHosts": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$"
+      }
+    },
+    "skipTimings": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "baseUrl",
+        "pathTemplate"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "baseUrl": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^\\s]+$"
+        },
+        "pathTemplate": {
+          "type": "string",
+          "pattern": "^/[^\\s]*$"
+        },
+        "moviePathTemplate": {
+          "type": "string",
+          "pattern": "^/[^\\s]*$"
+        },
+        "idSource": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "fallback": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "provider",
+            "baseUrl",
+            "pathTemplate"
+          ],
+          "properties": {
+            "provider": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "baseUrl": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://[^\\s]+$"
+            },
+            "pathTemplate": {
+              "type": "string",
+              "pattern": "^/[^\\s]*$"
+            },
+            "moviePathTemplate": {
+              "type": "string",
+              "pattern": "^/[^\\s]*$"
+            },
+            "idSource": {
+              "type": "string",
+              "maxLength": 40
+            }
+          }
+        }
+      }
+    },
+    "supportsDirectDownload": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

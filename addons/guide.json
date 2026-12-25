@@ -7,8 +7,8 @@
     ],
     "status": "live",
     "language": "English / Hindi",
-    "summary": "Bollywood, Hollywood, Hindi-dubbed and web-series catalogs with multi-quality links.",
-    "playback": "Direct stream + skip timings in LuNa Player"
+    "summary": "Bollywood, Hollywood, Hindi Dubbed, and Web Series catalogs with fast search, TMDB details, TheIntroDB/IntroDB skip timings, and multi-quality direct links.",
+    "playback": "Direct stream + skip timings via LuNa Player"
   },
   "multimovies": {
     "bestFor": [
@@ -18,8 +18,8 @@
     ],
     "status": "live",
     "language": "Hindi / English",
-    "summary": "Hindi-focused movie, TV, anime, action and animation catalogs.",
-    "playback": "Direct stream + skip timings in LuNa Player"
+    "summary": "Movies, TV Shows, Bollywood, Hindi Anime, Action, and Animation catalogs with IMDb/TMDB IDs and TheIntroDB/IntroDB skip timings.",
+    "playback": "Direct stream + skip timings via LuNa Player"
   },
   "fourkhdhub": {
     "bestFor": [
@@ -29,8 +29,8 @@
     ],
     "status": "live",
     "language": "English / Hindi",
-    "summary": "Latest movies, episodes, 4K HDR, Hindi movies and Korean series.",
-    "playback": "Direct stream + skip timings in LuNa Player"
+    "summary": "Latest Movies, Episodes, 4K HDR, Hindi Movies, and Korean Series catalogs with TMDB details, TheIntroDB/IntroDB skip timings, and multi-quality direct links.",
+    "playback": "Direct stream + skip timings via LuNa Player"
   },
   "vegamovies": {
     "bestFor": [
@@ -40,8 +40,8 @@
     ],
     "status": "live",
     "language": "Hindi / Dual Audio",
-    "summary": "Latest releases, Hindi and dual-audio movies, anime and Korean series.",
-    "playback": "Direct stream + skip timings in LuNa Player"
+    "summary": "Latest releases, Netflix, Amazon Prime, Anime Series, and Korean Series catalogs with automatic live domain resolution, TMDB IDs, and TheIntroDB/IntroDB skip timings.",
+    "playback": "Direct stream + skip timings via LuNa Player"
   },
   "hicine": {
     "bestFor": [
@@ -52,8 +52,8 @@
     "status": "live",
     "recommended": true,
     "language": "English / Hindi",
-    "summary": "Movies, series and anime with posters, synopsis, IMDb IDs and direct streams.",
-    "playback": "Direct stream + skip timings in LuNa Player"
+    "summary": "Movies, series, and anime from hicine.one with posters, synopsis, IMDb IDs, direct R2/Pixeldrain streams, and TheIntroDB/IntroDB skip timings.",
+    "playback": "Direct stream + skip timings via LuNa Player"
   },
   "moviebox-redesign": {
     "bestFor": [
@@ -64,8 +64,8 @@
     ],
     "status": "live",
     "language": "Multi-language",
-    "summary": "MovieBox catalog with home rows, search, multi-season episodes, direct streams and subtitles.",
-    "playback": "Direct stream + subtitles + skip timings in LuNa Player"
+    "summary": "MovieBox JS provider with home rows, search, multi-season episode lists, direct MP4/HLS/DASH streams, subtitle captions, and TheIntroDB/IntroDB skip timings.",
+    "playback": "Direct stream + subtitles + skip timings via LuNa Player"
   },
   "anipm-redesign": {
     "bestFor": [
@@ -73,7 +73,18 @@
     ],
     "status": "live",
     "language": "Sub / Dub",
-    "summary": "Anime catalog with trending and latest rows, season-grouped episodes, direct sub/dub streams, subtitles and AniSkip OP/ED timings.",
-    "playback": "Direct stream + subtitles + AniSkip OP/ED timings in LuNa Player"
+    "summary": "Anime catalog from anipm.pk with Trending, Latest, Movies, New Releases, and Romance rows, season-grouped episodes, direct HLS/MP4 sub & dub streams, subtitles, and AniSkip OP/ED timings.",
+    "playback": "Direct stream + subtitles + AniSkip OP/ED timings via LuNa Player"
+  },
+  "matchdekho": {
+    "bestFor": [
+      "Live Sports",
+      "Cricket",
+      "Football"
+    ],
+    "status": "live",
+    "language": "English / Hindi",
+    "summary": "Live cricket and football streams from matchdekho.in with Live Now, Cricket, and Football rows, per-match channel pickers, and HLS/DASH ClearKey playback.",
+    "playback": "Live HLS / DASH ClearKey streams via LuNa Player"
   }
 }

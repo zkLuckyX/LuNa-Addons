@@ -1,0 +1,49 @@
+{
+  "id": "com.luna.addons.anime",
+  "name": "LuNa Anime",
+  "description": "Anime addon feed for LuNa, maintained by zkLuckyX.",
+  "version": "1.0.6",
+  "manifestVersion": 1,
+  "url": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/repo-anime.json",
+  "website": "https://github.com/zkLuckyX/LuNa-Addons",
+  "generatedAt": "2026-12-25",
+  "count": 1,
+  "addons": [
+    {
+      "slug": "anipm-redesign",
+      "id": "com.luna.addon.anipm-redesign",
+      "name": "Anipm Redesign",
+      "version": "1.4",
+      "description": "Anime catalog from anipm.pk with season-grouped episodes, direct HLS/MP4 playback, subtitles, and AniSkip OP/ED timings.",
+      "type": "PROVIDER_REPO",
+      "ecosystem": "luna",
+      "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/anipm-redesign/logo.png",
+      "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/anipm-redesign/manifest.json",
+      "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/anipm-redesign/provider.js",
+      "types": [
+        "anime"
+      ],
+      "languages": [
+        "en"
+      ],
+      "capabilities": [
+        "catalog",
+        "meta",
+        "stream",
+        "providers",
+        "subtitles",
+        "skip_segments"
+      ],
+      "supportsDirectDownload": true,
+      "safetyParam": null,
+      "skipTimings": {
+        "provider": "aniskip",
+        "baseUrl": "https://api.aniskip.com/v2",
+        "pathTemplate": "/skip-times/{malId}/{episode}?types[]=op&types[]=ed&episodeLength=0",
+        "idSource": "malId"
+      },
+      "bytes": 1668,
+      "format": "js"
+    }
+  ]
+}

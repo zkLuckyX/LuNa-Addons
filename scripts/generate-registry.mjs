@@ -1,0 +1,162 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const RAW_BASE = 'https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main';
+const ADDONS_DIR = path.resolve('addons');
+const OUTPUT_FILE = path.join(ADDONS_DIR, 'index.json');
+
+if (!fs.existsSync(ADDONS_DIR)) {
+  console.error('addons/ directory not found');
+  process.exit(1);
+}
+
+const PREFERRED_ORDER = ['hicine', 'moviebox-redesign', 'anipm-redesign', 'matchdekho', 'hdhub4u', 'multimovies', 'fourkhdhub', 'vegamovies'];
+
+const entries = fs
+  .readdirSync(ADDONS_DIR, { withFileTypes: true })
+  .filter((d) => d.isDirectory())
+  .sort((a, b) => {
+    const ia = PREFERRED_ORDER.indexOf(a.name);
+    const ib = PREFERRED_ORDER.indexOf(b.name);
+    if (ia !== -1 && ib !== -1) return ia - ib;
+    if (ia !== -1) return -1;
+    if (ib !== -1) return 1;
+    return a.name.localeCompare(b.name);
+  });
+
+const addons = [];
+for (const entry of entries) {
+  const manifestPath = path.join(ADDONS_DIR, entry.name, 'manifest.json');
+  if (!fs.existsSync(manifestPath)) continue;
+
+  const raw = fs.readFileSync(manifestPath, 'utf8');
+  const data = JSON.parse(raw);
+  const relativePath = `addons/${entry.name}/manifest.json`;
+
+  const providers = Array.isArray(data.providers) ? data.providers : [];
+  const topTypes = Array.isArray(data.types) ? data.types : [];
+  const types = [...new Set([...topTypes, ...providers.flatMap((p) => (Array.isArray(p.types) ? p.types : []))])];
+  const catalogs = Array.isArray(data.catalogs) ? data.catalogs : null;
+  const languages = [...new Set(providers.flatMap((p) => (Array.isArray(p.languages) ? p.languages : [])))];
+
+  const providerUrl =
+    providers.length === 1 && providers[0].url ? providers[0].url : null;
+
+  addons.push({
+    slug: entry.name,
+    id: data.id,
+    name: data.name,
+    version: data.version || '1.0.0',
+    description: data.description || '',
+    type: data.type,
+    ecosystem: data.ecosystem || 'luna',
+    baseUrl: data.baseUrl,
+    logoUrl: data.logoUrl || '',
+    providersCount: providers.length,
+    types,
+    ...(catalogs ? { catalogs } : {}),
+    languages,
+    capabilities: Array.isArray(data.capabilities) ? data.capabilities : [],
+    safetyParam: data.safetyParam || null,
+    skipTimings: data.skipTimings || null,
+    supportsDirectDownload: Boolean(data.supportsDirectDownload),
+    manifestPath: relativePath,
+    manifestUrl: `${RAW_BASE}/${relativePath}`,
+    providerUrl,
+    rawUrl: `${RAW_BASE}/${relativePath}`,
+    bytes: Buffer.byteLength(raw, 'utf8'),
+  });
+}
+
+const REPO_FILE = path.resolve('repo.json');
+const REPO_MOVIES_FILE = path.resolve('repo-movies.json');
+const REPO_ANIME_FILE = path.resolve('repo-anime.json');
+const REPO_RAW_URL = `${RAW_BASE}/repo.json`;
+const REPO_MOVIES_RAW_URL = `${RAW_BASE}/repo-movies.json`;
+const REPO_ANIME_RAW_URL = `${RAW_BASE}/repo-anime.json`;
+
+const registry = {
+  generatedAt: new Date().toISOString().slice(0, 10),
+  count: addons.length,
+  addons,
+};
+
+const REPO_EXCLUDED = new Set(['moviebox']);
+const repoAddons = addons.filter((addon) => !REPO_EXCLUDED.has(addon.slug));
+const movieRepoAddons = repoAddons.filter((addon) => !addon.types.includes('anime') && !addon.types.includes('sports'));
+const animeRepoAddons = repoAddons.filter((addon) => addon.types.includes('anime'));
+
+function mapRepoEntry(addon) {
+  const manifestFullPath = path.resolve(addon.manifestPath);
+  const data = JSON.parse(fs.readFileSync(manifestFullPath, 'utf8'));
+  const firstProvider = Array.isArray(data.providers) && data.providers.length === 1 ? data.providers[0] : null;
+  const providerScriptUrl = firstProvider && firstProvider.url ? firstProvider.url : null;
+  const entry = {
+    slug: addon.slug,
+    id: addon.id,
+    name: addon.name,
+    version: addon.version,
+    description: addon.description,
+    type: addon.type,
+    ecosystem: addon.ecosystem,
+    logoUrl: addon.logoUrl,
+    manifestUrl: addon.rawUrl,
+    providerUrl: providerScriptUrl,
+    types: addon.types,
+    languages: addon.languages,
+    capabilities: addon.capabilities,
+    supportsDirectDownload: addon.supportsDirectDownload,
+    safetyParam: addon.safetyParam,
+    skipTimings: addon.skipTimings,
+    bytes: addon.bytes,
+  };
+  if (addon.catalogs) entry.catalogs = addon.catalogs;
+  if (firstProvider && firstProvider.format) entry.format = firstProvider.format;
+  if (firstProvider && firstProvider.scriptFormat) entry.scriptFormat = firstProvider.scriptFormat;
+  return entry;
+}
+
+function buildRepoFeed({ id, name, description, url, list }) {
+  return {
+    id,
+    name,
+    description,
+    version: '1.0.6',
+    manifestVersion: 1,
+    url,
+    website: 'https://github.com/zkLuckyX/LuNa-Addons',
+    generatedAt: registry.generatedAt,
+    count: list.length,
+    addons: list.map(mapRepoEntry),
+  };
+}
+
+const repo = buildRepoFeed({
+  id: 'com.luna.addons',
+  name: 'LuNa Addons',
+  description: 'Official LuNa addon catalog for movies, series, anime and live sports, maintained by zkLuckyX.',
+  url: REPO_RAW_URL,
+  list: repoAddons,
+});
+
+const repoMovies = buildRepoFeed({
+  id: 'com.luna.addons.movies',
+  name: 'LuNa Movies & Series',
+  description: 'Movies and web series addon feed for LuNa, maintained by zkLuckyX.',
+  url: REPO_MOVIES_RAW_URL,
+  list: movieRepoAddons,
+});
+
+const repoAnime = buildRepoFeed({
+  id: 'com.luna.addons.anime',
+  name: 'LuNa Anime',
+  description: 'Anime addon feed for LuNa, maintained by zkLuckyX.',
+  url: REPO_ANIME_RAW_URL,
+  list: animeRepoAddons,
+});
+
+fs.writeFileSync(OUTPUT_FILE, JSON.stringify(registry, null, 2) + '\n', 'utf8');
+fs.writeFileSync(REPO_FILE, JSON.stringify(repo, null, 2) + '\n', 'utf8');
+fs.writeFileSync(REPO_MOVIES_FILE, JSON.stringify(repoMovies, null, 2) + '\n', 'utf8');
+fs.writeFileSync(REPO_ANIME_FILE, JSON.stringify(repoAnime, null, 2) + '\n', 'utf8');
+console.log(`Generated addons/index.json, repo.json (${repoAddons.length}), repo-movies.json (${movieRepoAddons.length}), repo-anime.json (${animeRepoAddons.length})`);
