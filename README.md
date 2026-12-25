@@ -10,10 +10,12 @@ Copy this URL and add it in LuNa:
 https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/repo.json
 ```
 
-The LuNa feed currently contains seven addons:
+The LuNa feed currently contains nine addons:
 
 - **MovieBox** — movie and series discovery with direct playback, subtitles and skip-segment support where available.
+- **MovieBox Redesign** — expanded MovieBox provider with home rows, multi-season episodes, direct streams and subtitles.
 - **Ani.pm** — anime discovery and embedded playback, with episode lookup and opening/ending skip timings.
+- **Anipm Redesign** — anime catalog with season-grouped episodes, direct playback, subtitles and AniSkip timings.
 - **HDHub4u** — English-language movie and series source.
 - **MultiMovies** — Hindi-focused movie and series source.
 - **4K HDHub** — movie and series source with a focus on higher-quality releases.
