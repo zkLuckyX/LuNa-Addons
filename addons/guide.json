@@ -1,0 +1,91 @@
+{
+  "moviebox": {
+    "bestFor": [
+      "Movies",
+      "Web Series",
+      "Anime",
+      "TV Shows"
+    ],
+    "status": "live",
+    "language": "Multi-language",
+    "summary": "Direct MP4, HLS and DASH playback with subtitle captions and skip timings.",
+    "playback": "Direct stream + skip timings (offline download supported)"
+  },
+  "hdhub4u": {
+    "bestFor": [
+      "Movies",
+      "Web Series",
+      "TV Shows"
+    ],
+    "status": "live",
+    "language": "English / Hindi",
+    "summary": "Bollywood, Hollywood, Hindi-dubbed and web-series catalogs with multi-quality links.",
+    "playback": "Direct stream + skip timings in LuNa Player"
+  },
+  "multimovies": {
+    "bestFor": [
+      "Movies",
+      "Web Series",
+      "TV Shows"
+    ],
+    "status": "live",
+    "language": "Hindi / English",
+    "summary": "Hindi-focused movie, TV, anime, action and animation catalogs.",
+    "playback": "Direct stream + skip timings in LuNa Player"
+  },
+  "fourkhdhub": {
+    "bestFor": [
+      "Movies",
+      "Web Series",
+      "TV Shows"
+    ],
+    "status": "live",
+    "language": "English / Hindi",
+    "summary": "Latest movies, episodes, 4K HDR, Hindi movies and Korean series.",
+    "playback": "Direct stream + skip timings in LuNa Player"
+  },
+  "vegamovies": {
+    "bestFor": [
+      "Movies",
+      "Web Series",
+      "TV Shows"
+    ],
+    "status": "live",
+    "language": "Hindi / Dual Audio",
+    "summary": "Latest releases, Hindi and dual-audio movies, anime and Korean series.",
+    "playback": "Direct stream + skip timings in LuNa Player"
+  },
+  "hicine": {
+    "bestFor": [
+      "Movies",
+      "Web Series",
+      "Anime"
+    ],
+    "status": "live",
+    "recommended": true,
+    "language": "English / Hindi",
+    "summary": "Movies, series and anime with posters, synopsis, IMDb IDs and direct streams.",
+    "playback": "Direct stream + skip timings in LuNa Player"
+  },
+  "moviebox-redesign": {
+    "bestFor": [
+      "Movies",
+      "Web Series",
+      "Anime",
+      "TV Shows"
+    ],
+    "status": "live",
+    "language": "Multi-language",
+    "summary": "MovieBox catalog with home rows, search, multi-season episodes, direct streams and subtitles.",
+    "playback": "Direct stream + subtitles + skip timings in LuNa Player"
+  },
+  "anipm-redesign": {
+    "bestFor": [
+      "Anime"
+    ],
+    "status": "live",
+    "language": "Sub / Dub",
+    "summary": "Anime catalog with trending and latest rows, season-grouped episodes, direct sub/dub streams, subtitles and AniSkip OP/ED timings.",
+    "playback": "Direct stream + subtitles + AniSkip OP/ED timings in LuNa Player"
+  }
+}

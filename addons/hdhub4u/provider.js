@@ -37,7 +37,7 @@ function getInfo() {
   return {
     name: 'HDHub4u', lang: 'hi', baseUrl: FALLBACK,
     logo: 'https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hdhub4u/logo.png',
-    type: 'movie', version: '1.2',
+    type: 'movie', version: '1.5',
     skipTimings: {
       provider: 'theintrodb',
       baseUrl: 'https://api.theintrodb.org/v4',
@@ -179,10 +179,15 @@ function _isLink(h) {
 var _TMDB = 'https://api.themoviedb.org/3';
 var _STILL = 'https://image.tmdb.org/t/p/w300';
 var _POSTER = 'https://image.tmdb.org/t/p/w500';
+var _tmdbDead = false;
 function _tj(url) {
-  return fetch(url, { headers: { 'User-Agent': UA }, timeoutMs: 7000 })
-    .then(function (r) { try { return JSON.parse(r.body || 'null'); } catch (e) { return null; } })
-    .catch(function () { return null; });
+  if (_tmdbDead) return Promise.resolve(null);
+  return fetch(url, { headers: { 'User-Agent': UA }, timeoutMs: 2500 })
+    .then(function (r) {
+      if (!r || (r.status && r.status >= 400)) { _tmdbDead = true; return null; }
+      try { return JSON.parse(r.body || 'null'); } catch (e) { return null; }
+    })
+    .catch(function () { _tmdbDead = true; return null; });
 }
 function _tmdbFind(title, year, isTv) {
   var q = String(title || '').replace(/\bseason\b.*$/i, '').replace(/\(.*$/, '').trim();
@@ -204,22 +209,49 @@ function _movieEpisode(html, title) {
   if (!hrefs.length) return [];
   return [{ id: 'movie', title: title || 'Movie', number: 1, url: _epUrl(hrefs) }];
 }
-function _seriesEpisodes(html) {
-  var heads = [], hm, hre = /episode\s*0*(\d{1,3})/gi;
-  while ((hm = hre.exec(html)) !== null) heads.push({ idx: hm.index, e: parseInt(hm[1], 10) });
+function _seriesEpisodes(html, titleSeason) {
+  var defSeason = titleSeason || 1;
+  // Track season section headers ("Season 2", "S02") + episode markers ("Episode 01", "S02E01").
+  var marks = [], sm, sre = /(?:<h[1-5][^>]*>[\s\S]*?)?(?:season\s*0*|\bS0*)(\d{1,2})\b(?:\s*(?:[-–:|]|complete|full|hindi|english|dual|480p|720p|1080p|2160p|4k|web|ep))/gi;
+  while ((sm = sre.exec(html)) !== null) {
+    var sn = parseInt(sm[1], 10);
+    if (sn > 0 && sn < 50) marks.push({ idx: sm.index, type: 's', s: sn });
+  }
+  var hm, hre = /S0*(\d{1,2})\s*E0*(\d{1,3})|episode\s*0*(\d{1,3})/gi;
+  while ((hm = hre.exec(html)) !== null) {
+    if (hm[1] && hm[2]) {
+      marks.push({ idx: hm.index, type: 'se', s: parseInt(hm[1], 10), e: parseInt(hm[2], 10) });
+    } else if (hm[3]) {
+      marks.push({ idx: hm.index, type: 'e', e: parseInt(hm[3], 10) });
+    }
+  }
+  marks.sort(function (a, b) { return a.idx - b.idx; });
+
   var map = {}, order = [], am, are = /<a[^>]+href="([^"]+)"/gi;
   while ((am = are.exec(html)) !== null) {
     var href = am[1]; if (!_isLink(href)) continue;
-    var ep = 1;
-    for (var i = 0; i < heads.length; i++) { if (heads[i].idx < am.index) ep = heads[i].e; else break; }
-    var key = String(ep);
-    if (!map[key]) { map[key] = { e: ep, hrefs: [] }; order.push(key); }
+    var season = defSeason, ep = 1;
+    for (var i = 0; i < marks.length; i++) {
+      var mk = marks[i];
+      if (mk.idx >= am.index) break;
+      if (mk.type === 's') season = mk.s;
+      else if (mk.type === 'se') { season = mk.s; ep = mk.e; }
+      else ep = mk.e;
+    }
+    var key = season + '|' + ep;
+    if (!map[key]) { map[key] = { s: season, e: ep, hrefs: [] }; order.push(key); }
     if (map[key].hrefs.indexOf(href) === -1) map[key].hrefs.push(href);
   }
-  order.sort(function (a, b) { return map[a].e - map[b].e; });
+  order.sort(function (a, b) {
+    var x = map[a], y = map[b];
+    return x.s !== y.s ? x.s - y.s : x.e - y.e;
+  });
   var eps = order.map(function (key) {
     var o = map[key];
-    return { id: 'E' + o.e, number: o.e, title: 'Episode ' + o.e, url: _epUrl(o.hrefs) };
+    return {
+      id: 'S' + o.s + 'E' + o.e, season: o.s, number: o.e,
+      title: 'S' + o.s + ' E' + o.e + ' - Episode ' + o.e, url: _epUrl(o.hrefs)
+    };
   });
   if (!eps.length) return _movieEpisode(html, 'Full');
   return eps;
@@ -235,14 +267,17 @@ function getDetail(url, opts) {
       var rawTitle = (html.match(/<span class="material-text">([\s\S]*?)<\/span>/i) ||
                       html.match(/<meta property="og:title" content="([^"]+)"/i) ||
                       html.match(/<h1[^>]*class="[^"]*page-title[^"]*"[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || 'Untitled';
+      var plainTitle = htmlText(rawTitle);
       var title = _cleanTitle(rawTitle);
       var poster = (html.match(/<meta property="og:image" content="([^"]+)"/i) || [])[1] || null;
       var description = htmlText((html.match(/<meta name="description" content="([^"]+)"/i) || [])[1] || '');
-      var year = (htmlText(rawTitle).match(/\((19|20)\d{2}\)/) || [])[0];
+      var year = (plainTitle.match(/\((19|20)\d{2}\)/) || [])[0];
       year = year ? year.replace(/[()]/g, '') : ((html.match(/\b(19|20)\d{2}\b/) || [])[0] || null);
-      var isSeries = /\bseason\b|\bS0?\d|web[- ]?series|episode\s*0*\d/i.test(htmlText(rawTitle)) ||
+      var tsM = plainTitle.match(/(?:season\s*0*|\bS0*)(\d{1,2})\b/i);
+      var titleSeason = tsM ? (parseInt(tsM[1], 10) || 1) : 1;
+      var isSeries = /\bseason\b|\bS0?\d|web[- ]?series|episode\s*0*\d/i.test(plainTitle) ||
         ((html.match(/episode\s*0*\d/gi) || []).length > 1);
-      var episodes = isSeries ? _seriesEpisodes(html) : _movieEpisode(html, title);
+      var episodes = isSeries ? _seriesEpisodes(html, titleSeason) : _movieEpisode(html, title);
 
       var base = {
         id: url, title: title, cover: poster, url: url, description: description,
@@ -250,13 +285,29 @@ function getDetail(url, opts) {
         episodes: episodes, year: year, subCount: episodes.length, dubCount: 0
       };
 
+      // Skip TMDB unless explicitly requested so ISP-blocked TMDB never stalls
+      // the 12s mode=streams timeout or slows down detail loads.
+      if (!opts || opts.withTmdb !== true) return base;
+
       return _tmdbFind(title, year, isSeries).then(function (id) {
         if (!id) return base;
         // TMDB id drives Simkl movie/series tracking in the app.
         base.tmdbId = parseInt(id, 10);
         base.tmdbIsTv = !!isSeries;
+        var seasons = [];
+        if (isSeries) {
+          var seenS = {};
+          episodes.forEach(function (e) {
+            var s = parseInt(e.season, 10) || titleSeason || 1;
+            if (!seenS[s]) { seenS[s] = 1; seasons.push(s); }
+          });
+        }
         var jobs = [_tj(_TMDB + '/' + (isSeries ? 'tv' : 'movie') + '/' + id)];
-        if (isSeries) jobs.push(_tj(_TMDB + '/tv/' + id + '/season/1').then(function (j) { return { eps: (j && j.episodes) || [] }; }));
+        seasons.forEach(function (s) {
+          jobs.push(_tj(_TMDB + '/tv/' + id + '/season/' + s).then(function (j) {
+            return { s: s, eps: (j && j.episodes) || [] };
+          }));
+        });
         return Promise.all(jobs).then(function (all) {
           var info = all[0];
           if (info) {
@@ -265,12 +316,23 @@ function getDetail(url, opts) {
             if (info.poster_path) base.cover = _POSTER + info.poster_path;
           }
           var meta = {};
-          if (all[1]) for (var k = 0; k < all[1].eps.length; k++) { var ep = all[1].eps[k]; meta[ep.episode_number] = ep; }
+          for (var i = 1; i < all.length; i++) {
+            var sd = all[i];
+            if (!sd) continue;
+            for (var k = 0; k < sd.eps.length; k++) {
+              var ep = sd.eps[k];
+              meta[sd.s + '|' + ep.episode_number] = ep;
+            }
+          }
           base.episodes = episodes.map(function (e) {
-            var md = meta[e.number]; if (!md) return e;
-            return { id: e.id, number: e.number, url: e.url,
-              title: 'Episode ' + e.number + ' - ' + (md.name || ('Episode ' + e.number)),
-              thumbnail: md.still_path ? (_STILL + md.still_path) : null, date: md.air_date || null };
+            var sNum = parseInt(e.season, 10) || titleSeason || 1;
+            var md = meta[sNum + '|' + e.number]; if (!md) return e;
+            return {
+              id: e.id, season: sNum, number: e.number, url: e.url,
+              title: 'S' + sNum + ' E' + e.number + ' - ' + (md.name || ('Episode ' + e.number)),
+              thumbnail: md.still_path ? (_STILL + md.still_path) : null,
+              date: md.air_date || null
+            };
           });
           return base;
         });
@@ -279,7 +341,7 @@ function getDetail(url, opts) {
   });
 }
 
-function getEpisodes(url, opts) { return getDetail(url, opts).then(function (d) { return d.episodes; }); }
+function getEpisodes(url, opts) { return getDetail(url, { withTmdb: false }).then(function (d) { return d.episodes; }); }
 
 // ── stream resolution ────────────────────────────────────────────────────────
 function _src(url, quality, label) {
@@ -350,14 +412,33 @@ function _name(server, info) {
 }
 
 // ── HubCloud (direct files) ──────────────────────────────────────────────────
+function _isBadDirectHost(link, label) {
+  var u = String(link || '').toLowerCase();
+  var l = String(label || '').toLowerCase();
+  if (/mgt\b|tbox\b|telegram|watch\s+online|gdflix|gdtot|filepress|filebee|gofile|megaup|vikingfile/.test(l)) return true;
+  if (/transfer\.it|\/drive\/zd\/|\/tg\/(?:go|bot)|pages\.dev|gofile\.io|megaup\.net|vikingfile|filebee|filepress|gdflix|gdtot|gamerxyt/.test(u)) return true;
+  return false;
+}
 function _hubServer(link, label, info) {
+  if (_isBadDirectHost(link, label)) return Promise.resolve(null);
   var server = _serverName(label);
   var name = _name(server, info);
   var q = info.quality;
   var l = String(label || '').toLowerCase();
   if (l.indexOf('buzz') !== -1) {
     return fetch(link + '/download', { headers: { 'Referer': link, 'User-Agent': UA }, followRedirects: false })
-      .then(function (r) { var h = r.headers || {}; var dl = h['hx-redirect'] || h['HX-Redirect'] || ''; return dl ? _src(dl, q, name) : null; })
+      .then(function (r) {
+        var h = r.headers || {};
+        var dl = h['hx-redirect'] || h['HX-Redirect'] || h['location'] || h['Location'] || '';
+        if (!dl) return null;
+        if (dl.charAt(0) === '/') {
+          var origin = (link.match(/^(https?:\/\/[^/]+)/) || [])[1] || '';
+          if (!origin) return null;
+          dl = origin + dl;
+        }
+        if (!/^https?:/i.test(dl) || /fuckingfast\.net\/[A-Za-z0-9]+\/?(?:download\/?)?$/i.test(dl)) return null;
+        return _src(dl, q, name);
+      })
       .catch(function () { return null; });
   }
   if (l.indexOf('pixeldra') !== -1 || l.indexOf('pixel') !== -1) {
@@ -368,7 +449,8 @@ function _hubServer(link, label, info) {
     var fin = real.indexOf('download') !== -1 ? real : (b + '/api/file/' + real.replace(/\/$/, '').split('/').pop() + '?download');
     return Promise.resolve(_src(fin, q, name));
   }
-  if (l.indexOf('fsl') !== -1 || l.indexOf('download') !== -1 || l.indexOf('s3') !== -1 || l.indexOf('10gb') !== -1) {
+  if (l.indexOf('fsl') !== -1 || l.indexOf('download file') !== -1 || l.indexOf('direct download') !== -1 ||
+      l.indexOf('s3') !== -1 || l.indexOf('10gb') !== -1) {
     return Promise.resolve(_src(link, q, name));
   }
   if (/\.(mp4|mkv|m3u8)(\?|$)/i.test(link)) return Promise.resolve(_src(link, q, name));
@@ -550,6 +632,18 @@ function _dispatch(link) {
   return Promise.resolve([]);
 }
 
+// Prioritize fast, byte-range seekable hosts ahead of rate-limited or non-range mirrors.
+function _seekTier(s) {
+  var u = String((s && s.url) || '').toLowerCase();
+  var l = String((s && s.label) || '').toLowerCase();
+  if (/googleusercontent|pages\.dev/.test(u)) return 3;
+  if (s && s.container === 'hls') return 0;
+  if (/r2\.cloudflarestorage\.com/.test(u) || /\[fsl server\]|\[s3 server\]|\[10gbps\]/.test(l)) return 0;
+  if (/\[buzz server\]/.test(l)) return 1;
+  if (/pixeldra/.test(u) || /\[pixeldrain\]/.test(l)) return 2;
+  return 1;
+}
+
 function getVideoSources(episodeUrl) {
   var hrefs = _epHrefs(episodeUrl).slice(0, 12);
   if (!hrefs.length) return Promise.reject(new Error('HDHub4u: no download links'));
@@ -561,9 +655,13 @@ function getVideoSources(episodeUrl) {
     var out = [], seen = {};
     for (var i = 0; i < lists.length; i++) {
       var arr = lists[i] || [];
-      for (var k = 0; k < arr.length; k++) { var s = arr[k]; if (s && s.url && !seen[s.url]) { seen[s.url] = 1; out.push(s); } }
+      for (var k = 0; k < arr.length; k++) {
+        var s = arr[k];
+        if (s && s.url && !seen[s.url]) { seen[s.url] = 1; out.push({ s: s, i: out.length, t: _seekTier(s) }); }
+      }
     }
     if (!out.length) throw new Error('HDHub4u: no playable links resolved');
-    return out;
+    out.sort(function (a, b) { return a.t !== b.t ? a.t - b.t : a.i - b.i; });
+    return out.map(function (x) { return x.s; });
   });
 }

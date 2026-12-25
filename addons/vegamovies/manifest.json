@@ -1,12 +1,12 @@
 {
-  "id": "com.aperture.provider.vegamovies",
+  "id": "com.luna.addon.vegamovies",
   "name": "VegaMovies",
-  "version": "1.2",
+  "version": "1.4",
   "description": "Movies & Series streaming provider (Hindi). Extended addon support.",
   "type": "PROVIDER_REPO",
-  "ecosystem": "aperture",
-  "baseUrl": "https://raw.githubusercontent.com/Ayush9942/Aperture-addons-/main/addons/vegamovies",
-  "logoUrl": "https://raw.githubusercontent.com/Ayush9942/Aperture-addons-/main/addons/vegamovies/logo.png",
+  "ecosystem": "luna",
+  "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/vegamovies",
+  "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/vegamovies/logo.png",
   "capabilities": [
     "catalog",
     "meta",
@@ -27,7 +27,7 @@
       "url": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/vegamovies/provider.js",
       "format": "js",
       "scriptFormat": "zangetsu",
-      "logo": "https://raw.githubusercontent.com/Ayush9942/Aperture-addons-/main/addons/vegamovies/logo.png",
+      "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/vegamovies/logo.png",
       "description": "Movies & Series streaming provider (Hindi). Extended addon support.",
       "enabled": true,
       "isNsfw": false

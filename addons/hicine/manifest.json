@@ -1,13 +1,13 @@
 {
-  "id": "com.aperture.provider.hicine",
+  "id": "com.luna.addon.hicine",
   "name": "Hicine",
   "version": "1.4",
   "description": "Movies, series and anime catalog from hicine.one with full season/episode lists, direct R2/Pixeldrain streams, and skip timings.",
   "type": "PROVIDER_REPO",
-  "ecosystem": "aperture",
+  "ecosystem": "luna",
   "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hicine",
   "websiteUrl": "https://hicine.one",
-  "logoUrl": "https://raw.githubusercontent.com/Ayush9942/Aperture-addons-/main/addons/hicine/logo.png",
+  "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hicine/logo.png",
   "capabilities": [
     "catalog",
     "meta",
@@ -30,7 +30,7 @@
       "url": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hicine/provider.js",
       "format": "js",
       "scriptFormat": "zangetsu",
-      "logo": "https://raw.githubusercontent.com/Ayush9942/Aperture-addons-/main/addons/hicine/logo.png",
+      "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hicine/logo.png",
       "description": "Movies, series and anime catalog from hicine.one with direct R2/Pixeldrain stream resolution and skip timings.",
       "enabled": true,
       "isNsfw": false
