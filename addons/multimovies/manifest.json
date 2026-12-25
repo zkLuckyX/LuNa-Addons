@@ -1,12 +1,12 @@
 {
-  "id": "com.aperture.provider.multimovies",
+  "id": "com.luna.addon.multimovies",
   "name": "MultiMovies",
-  "version": "1.2",
+  "version": "1.3",
   "description": "Movies & Series streaming provider (Hindi). Extended addon support.",
   "type": "PROVIDER_REPO",
-  "ecosystem": "aperture",
-  "baseUrl": "https://raw.githubusercontent.com/Ayush9942/Aperture-addons-/main/addons/multimovies",
-  "logoUrl": "https://raw.githubusercontent.com/Ayush9942/Aperture-addons-/main/addons/multimovies/logo.png",
+  "ecosystem": "luna",
+  "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/multimovies",
+  "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/multimovies/logo.png",
   "capabilities": [
     "catalog",
     "meta",
@@ -27,7 +27,7 @@
       "url": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/multimovies/provider.js",
       "format": "js",
       "scriptFormat": "zangetsu",
-      "logo": "https://raw.githubusercontent.com/Ayush9942/Aperture-addons-/main/addons/multimovies/logo.png",
+      "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/multimovies/logo.png",
       "description": "Movies & Series streaming provider (Hindi). Extended addon support.",
       "enabled": true,
       "isNsfw": false

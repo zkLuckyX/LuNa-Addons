@@ -1,6 +1,6 @@
 // Hicine — movies, series & anime catalog + direct stream resolver for https://hicine.one/
 //
-// Classic ES5 script compatible with Aperture's NuvioJsRunner WebView sandbox
+// Classic ES5 script compatible with LuNa's NuvioJsRunner WebView sandbox
 // (no ES module `export`/`import`, bridged `fetch()` returning `{ status, headers, body }`).
 // Uses Hicine's public /hapi JSON endpoints with `?from=hicine&verified=true`:
 //   home/browse/search -> /hapi/t?c={id} -> /hapi/g?k={group.k}
@@ -10,7 +10,7 @@ var SOURCE_ID = (typeof __SOURCE_ID !== 'undefined' && __SOURCE_ID)
   ? String(__SOURCE_ID) : 'hicine';
 
 var BASE_URL = 'https://hicine.one';
-var LOGO_URL = 'https://raw.githubusercontent.com/Ayush9942/Aperture-addons-/main/addons/hicine/logo.png';
+var LOGO_URL = 'https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/hicine/logo.png';
 var UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
   + '(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 var GATE_QS = 'from=hicine&verified=true';

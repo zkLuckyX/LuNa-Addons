@@ -1,12 +1,12 @@
 {
-  "id": "com.aperture.provider.fourkhdhub",
+  "id": "com.luna.addon.fourkhdhub",
   "name": "4K HDHub",
-  "version": "1.2",
+  "version": "1.4",
   "description": "Movies & Series streaming provider (English). Extended addon support.",
   "type": "PROVIDER_REPO",
-  "ecosystem": "aperture",
-  "baseUrl": "https://raw.githubusercontent.com/Ayush9942/Aperture-addons-/main/addons/fourkhdhub",
-  "logoUrl": "https://raw.githubusercontent.com/Ayush9942/Aperture-addons-/main/addons/fourkhdhub/logo.png",
+  "ecosystem": "luna",
+  "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/fourkhdhub",
+  "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/fourkhdhub/logo.png",
   "capabilities": [
     "catalog",
     "meta",
@@ -27,7 +27,7 @@
       "url": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/fourkhdhub/provider.js",
       "format": "js",
       "scriptFormat": "zangetsu",
-      "logo": "https://raw.githubusercontent.com/Ayush9942/Aperture-addons-/main/addons/fourkhdhub/logo.png",
+      "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/fourkhdhub/logo.png",
       "description": "Movies & Series streaming provider (English). Extended addon support.",
       "enabled": true,
       "isNsfw": false
