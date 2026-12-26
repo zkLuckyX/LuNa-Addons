@@ -13,21 +13,27 @@ https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/repo.json
 If you only want a specific feed:
 - Movies & series: `https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/repo-movies.json`
 - Anime only: `https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/repo-anime.json`
+- Manga & novels: `https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/repo-manga.json`
 
 ## What's inside
 
-There are 8 addons right now under `addons/`:
+There are 13 addons right now under `addons/`:
 
-- **hicine** (`1.4`) — Movies, series and anime with episodes, direct links and skip timings.
+- **hicine** (`1.5`) — Movies, series and anime with episodes, season info, direct links and skip timings.
 - **moviebox-redesign** (`1.3`) — MovieBox provider with home rows, search, multi-season episodes, subtitles and skip timings.
 - **anipm-redesign** (`1.4`) — Anime catalog with season-grouped episodes, sub/dub streams, subtitles and AniSkip timings.
-- **matchdekho** (`1.2`) — Live cricket and football matches with channel picker (HLS / DASH).
+- **atsu** (`1.1`) — Manga and novel reader with trending lists, chapters and page viewer (marked NSFW).
+- **toonplay** (`1.1`) — Anime, cartoons, movies and series in English, Hindi, Tamil and Telugu.
+- **animerulz** (`1.1`) — Multi-language anime catalog (English, Hindi, Tamil, Telugu) with direct playback.
+- **reanime** (`1.1`) — Anime shows and movies organized by season and episode.
+- **aniyan** (`1.1`) — Anime catalog with episode lists and direct HLS streams.
+- **matchdekho** (`1.3`) — Live cricket and football matches with channel picker and HLS/DASH ClearKey support.
 - **hdhub4u** (`1.5`) — English and Hindi movies and series.
 - **multimovies** (`1.3`) — Hindi-focused movies, series and anime.
 - **fourkhdhub** (`1.4`) — Movies and series, mostly higher-quality releases.
 - **vegamovies** (`1.4`) — Hindi and dual-audio movies and series.
 
-Each addon folder has its `manifest.json`, `provider.js`, and logo (Match Dekho uses a hosted icon URL).
+Each addon folder has its `manifest.json` and `provider.js`, plus a local `logo.png` (addons without one use a hosted icon URL).
 
 Note: Standalone `moviebox` isn't included since `moviebox-redesign` already covers it.
 
@@ -39,7 +45,7 @@ After changing any manifest or script, run:
 npm run build
 ```
 
-That validates all `manifest.json` files and regenerates `addons/index.json`, `repo.json`, `repo-movies.json`, and `repo-anime.json`.
+That validates all `manifest.json` files and regenerates `addons/index.json`, `repo.json`, `repo-movies.json`, `repo-anime.json`, and `repo-manga.json`.
 
 If you want to browse the catalog locally in a browser:
 

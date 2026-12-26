@@ -1,7 +1,7 @@
 {
   "name": "luna-addons",
   "private": true,
-  "version": "1.0.6",
+  "version": "1.0.7",
   "type": "module",
   "description": "Addon manifests, provider scripts, and catalog feed generator for LuNa.",
   "scripts": {

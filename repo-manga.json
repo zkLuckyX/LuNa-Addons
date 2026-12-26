@@ -1,0 +1,57 @@
+{
+  "id": "com.luna.addons.manga",
+  "name": "LuNa Manga",
+  "description": "Manga and comics addon feed for LuNa, maintained by zkLuckyX.",
+  "version": "1.0.7",
+  "manifestVersion": 1,
+  "url": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/repo-manga.json",
+  "website": "https://github.com/zkLuckyX/LuNa-Addons",
+  "generatedAt": "2026-12-26",
+  "count": 1,
+  "addons": [
+    {
+      "slug": "atsu",
+      "id": "com.luna.addon.atsu",
+      "name": "Atsumaru",
+      "version": "1.1",
+      "description": "Manga and novel reader from atsu.moe with trending, binge-worthy catalogs, chapter lists, and page viewer.",
+      "type": "PROVIDER_REPO",
+      "ecosystem": "luna",
+      "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/atsu/logo.png",
+      "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/atsu/manifest.json",
+      "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/atsu/provider.js",
+      "types": [
+        "manga",
+        "novel"
+      ],
+      "languages": [
+        "en"
+      ],
+      "capabilities": [
+        "catalog",
+        "meta",
+        "chapters",
+        "pages",
+        "providers"
+      ],
+      "supportsDirectDownload": true,
+      "safetyParam": null,
+      "skipTimings": null,
+      "bytes": 1605,
+      "contentType": "manga",
+      "catalogs": [
+        {
+          "type": "manga",
+          "id": "atsu_trending",
+          "name": "Trending Manga"
+        },
+        {
+          "type": "novel",
+          "id": "atsu_novels",
+          "name": "Novels"
+        }
+      ],
+      "format": "js"
+    }
+  ]
+}

@@ -1,19 +1,19 @@
 {
   "id": "com.luna.addons",
   "name": "LuNa Addons",
-  "description": "Official LuNa addon catalog for movies, series, anime and live sports, maintained by zkLuckyX.",
-  "version": "1.0.6",
+  "description": "Official LuNa addon catalog for movies, series, anime, manga and live sports, maintained by zkLuckyX.",
+  "version": "1.0.7",
   "manifestVersion": 1,
   "url": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/repo.json",
   "website": "https://github.com/zkLuckyX/LuNa-Addons",
-  "generatedAt": "2026-12-25",
-  "count": 8,
+  "generatedAt": "2026-12-26",
+  "count": 13,
   "addons": [
     {
       "slug": "hicine",
       "id": "com.luna.addon.hicine",
       "name": "Hicine",
-      "version": "1.4",
+      "version": "1.5",
       "description": "Movies, series and anime catalog from hicine.one with full season/episode lists, direct R2/Pixeldrain streams, and skip timings.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
@@ -137,10 +137,208 @@
       "format": "js"
     },
     {
+      "slug": "atsu",
+      "id": "com.luna.addon.atsu",
+      "name": "Atsumaru",
+      "version": "1.1",
+      "description": "Manga and novel reader from atsu.moe with trending, binge-worthy catalogs, chapter lists, and page viewer.",
+      "type": "PROVIDER_REPO",
+      "ecosystem": "luna",
+      "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/atsu/logo.png",
+      "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/atsu/manifest.json",
+      "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/atsu/provider.js",
+      "types": [
+        "manga",
+        "novel"
+      ],
+      "languages": [
+        "en"
+      ],
+      "capabilities": [
+        "catalog",
+        "meta",
+        "chapters",
+        "pages",
+        "providers"
+      ],
+      "supportsDirectDownload": true,
+      "safetyParam": null,
+      "skipTimings": null,
+      "bytes": 1605,
+      "contentType": "manga",
+      "catalogs": [
+        {
+          "type": "manga",
+          "id": "atsu_trending",
+          "name": "Trending Manga"
+        },
+        {
+          "type": "novel",
+          "id": "atsu_novels",
+          "name": "Novels"
+        }
+      ],
+      "format": "js"
+    },
+    {
+      "slug": "toonplay",
+      "id": "com.luna.addon.toonplay",
+      "name": "ToonPlay",
+      "version": "1.1",
+      "description": "Anime, cartoons, and movies from toonplay.in with real seasons, episodes, and direct MP4 streams.",
+      "type": "PROVIDER_REPO",
+      "ecosystem": "luna",
+      "logoUrl": "https://toonplay.in/images/logo.webp",
+      "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/toonplay/manifest.json",
+      "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/toonplay/provider.js",
+      "types": [
+        "anime",
+        "movie",
+        "series"
+      ],
+      "languages": [
+        "en",
+        "hi",
+        "ta",
+        "te"
+      ],
+      "capabilities": [
+        "catalog",
+        "meta",
+        "stream",
+        "providers"
+      ],
+      "supportsDirectDownload": true,
+      "safetyParam": null,
+      "skipTimings": null,
+      "bytes": 1400,
+      "catalogs": [
+        {
+          "type": "anime",
+          "id": "toonplay_latest",
+          "name": "Latest Anime & Cartoons"
+        }
+      ],
+      "format": "js"
+    },
+    {
+      "slug": "animerulz",
+      "id": "com.luna.addon.animerulz",
+      "name": "Animerulz",
+      "version": "1.1",
+      "description": "Multi-language anime catalog with episode lists and direct streams from animerulz.co.in.",
+      "type": "PROVIDER_REPO",
+      "ecosystem": "luna",
+      "logoUrl": "https://animerulz.co.in/animerulz-logo.webp",
+      "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/animerulz/manifest.json",
+      "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/animerulz/provider.js",
+      "types": [
+        "anime"
+      ],
+      "languages": [
+        "en",
+        "hi",
+        "ta",
+        "te"
+      ],
+      "capabilities": [
+        "catalog",
+        "meta",
+        "stream",
+        "providers"
+      ],
+      "supportsDirectDownload": true,
+      "safetyParam": null,
+      "skipTimings": null,
+      "bytes": 1351,
+      "catalogs": [
+        {
+          "type": "anime",
+          "id": "animerulz_latest",
+          "name": "Latest Anime"
+        }
+      ],
+      "format": "js"
+    },
+    {
+      "slug": "reanime",
+      "id": "com.luna.addon.reanime",
+      "name": "Re:ANIME",
+      "version": "1.1",
+      "description": "Anime catalog with seasons, episodes, and direct streams from reanime.cz.",
+      "type": "PROVIDER_REPO",
+      "ecosystem": "luna",
+      "logoUrl": "https://reanime.cz/favicon.ico",
+      "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/reanime/manifest.json",
+      "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/reanime/provider.js",
+      "types": [
+        "anime"
+      ],
+      "languages": [
+        "en",
+        "ja"
+      ],
+      "capabilities": [
+        "catalog",
+        "meta",
+        "stream",
+        "providers"
+      ],
+      "supportsDirectDownload": true,
+      "safetyParam": null,
+      "skipTimings": null,
+      "bytes": 1259,
+      "catalogs": [
+        {
+          "type": "anime",
+          "id": "reanime_trending",
+          "name": "Trending Anime"
+        }
+      ],
+      "format": "js"
+    },
+    {
+      "slug": "aniyan",
+      "id": "com.luna.addon.aniyan",
+      "name": "Aniyan",
+      "version": "1.1",
+      "description": "Anime catalog and direct HLS streams from aniyan.to.",
+      "type": "PROVIDER_REPO",
+      "ecosystem": "luna",
+      "logoUrl": "https://aniyan.to/favicon.ico",
+      "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/aniyan/manifest.json",
+      "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/aniyan/provider.js",
+      "types": [
+        "anime"
+      ],
+      "languages": [
+        "en",
+        "ja"
+      ],
+      "capabilities": [
+        "catalog",
+        "meta",
+        "stream",
+        "providers"
+      ],
+      "supportsDirectDownload": true,
+      "safetyParam": null,
+      "skipTimings": null,
+      "bytes": 1215,
+      "catalogs": [
+        {
+          "type": "anime",
+          "id": "aniyan_trending",
+          "name": "Trending Anime"
+        }
+      ],
+      "format": "js"
+    },
+    {
       "slug": "matchdekho",
       "id": "com.luna.addon.matchdekho",
       "name": "Match Dekho",
-      "version": "1.2",
+      "version": "1.3",
       "description": "Live cricket and football streams from matchdekho.in with per-match channel pickers and HLS/DASH source resolution.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
