@@ -1,10 +1,10 @@
 /**
  * ToonPlay addon — toonplay.in
  * ES5 only. Uses the site's own JSON API. Streams are direct MP4/HLS, no WebView.
- * version: 1.1
+ * version: 1.2
  */
 
-var VERSION = '1.1';
+var VERSION = '1.2';
 var BASE = 'https://toonplay.in';
 var API = 'https://moviebox.streamindia.co.in';
 var UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
@@ -162,10 +162,17 @@ function getDetail(url, opts) {
     if (!a || !a.title) throw new Error('Not found');
     var eps = episodesFrom(a, slug);
     var isMovie = a.type === 'movie' || /^movie$/i.test(a.media || '') || eps.length <= 1;
-    return {
+    var cover = a.image || a.backdrop || '';
+    var backdrop = a.backdrop || '';
+    if (isMovie && eps.length && (backdrop || cover)) {
+      for (var i = 0; i < eps.length; i++) {
+        if (!eps[i].thumbnail) eps[i].thumbnail = eps[i].image || backdrop || cover;
+      }
+    }
+    var detail = {
       id: slug,
       title: stripTags(a.title),
-      cover: a.image || a.backdrop || '',
+      cover: cover,
       url: BASE + '/info/' + slug,
       description: stripTags(a.overview || ''),
       status: null,
@@ -178,6 +185,11 @@ function getDetail(url, opts) {
       subCount: eps.length,
       dubCount: (a.languages && a.languages.length) ? eps.length : 0
     };
+    if (backdrop) {
+      detail.backdrop = backdrop;
+      detail.banner = backdrop;
+    }
+    return detail;
   });
 }
 

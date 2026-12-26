@@ -6,7 +6,7 @@
 var SOURCE_ID = (typeof __SOURCE_ID !== 'undefined' && __SOURCE_ID)
   ? String(__SOURCE_ID) : 'moviebox-redesign';
 
-var VERSION = '1.3';
+var VERSION = '1.4';
 var SITE = 'https://moviebox.ph';
 var LOGO_URL = 'https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/moviebox-redesign/logo.png';
 var API_BASE = 'https://h5-api.aoneroom.com/wefeed-h5api-bff';
@@ -199,6 +199,13 @@ function _coverOf(o) {
   var c = o && (o.cover || o.coverUrl || o.poster || o.posterUrl || o.image || o.thumbnail);
   if (c && typeof c === 'object') c = c.url || c.src || c.image;
   return _trim(c) || null;
+}
+
+function _backdropOf(o) {
+  var b = o && (o.backdrop || o.backdropUrl || o.banner || o.bannerUrl || o.stills);
+  if (_isArr(b)) b = b[0];
+  if (b && typeof b === 'object') b = b.url || b.src || b.image;
+  return _trim(b) || null;
 }
 
 function _typeOf(o) {
@@ -1121,10 +1128,19 @@ function getDetail(url, opts) {
     if (_trim(s.countryName)) studios.push(_trim(s.countryName));
     var canonicalUrl = _detailUrl(id, detailPath);
 
+    var cover = _coverOf(s);
+    var backdrop = _backdropOf(s);
+    if (type !== 'series' && (backdrop || cover) && episodes.length) {
+      var movieThumb = backdrop || cover;
+      for (var ei = 0; ei < episodes.length; ei++) {
+        if (!episodes[ei].thumbnail) episodes[ei].thumbnail = movieThumb;
+      }
+    }
+
     var detail = {
       id: canonicalUrl,
       title: title,
-      cover: _coverOf(s),
+      cover: cover,
       url: canonicalUrl,
       description: _trim(s.description || (d.metadata && d.metadata.description) || ''),
       status: type === 'series' ? 'ongoing' : 'released',
@@ -1137,6 +1153,10 @@ function getDetail(url, opts) {
       subCount: episodes.length,
       dubCount: 0
     };
+    if (backdrop) {
+      detail.backdrop = backdrop;
+      detail.banner = backdrop;
+    }
     if (s.imdbId && /^tt\d+$/i.test(_str(s.imdbId))) {
       detail.imdbId = _str(s.imdbId);
     }

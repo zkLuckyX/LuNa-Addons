@@ -36,7 +36,7 @@ function getInfo() {
   return {
     name: 'MultiMovies', lang: 'hi', baseUrl: DEFAULT_MAIN,
     logo: 'https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/multimovies/logo.png',
-    type: 'movie', version: '1.3',
+    type: 'movie', version: '1.4',
     skipTimings: {
       provider: 'theintrodb',
       baseUrl: 'https://api.theintrodb.org/v4',
@@ -309,9 +309,11 @@ function getDetail(url, opts) {
         type: 'movie', sourceId: SOURCE_ID, year: year, subCount: 0, dubCount: 0, episodes: []
       };
 
+      var movieEp = { id: 'movie', number: 1, title: title, url: u };
+      if (base.cover) movieEp.thumbnail = base.cover;
       var epP = isSeries
         ? _allSeriesEpisodes(u, html, main)
-        : Promise.resolve([{ id: 'movie', number: 1, title: title, url: u }]);
+        : Promise.resolve([movieEp]);
 
       return epP.then(function (eps) {
         base.episodes = eps;

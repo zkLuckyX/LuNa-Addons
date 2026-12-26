@@ -1,7 +1,7 @@
 {
   "id": "com.luna.addon.hdhub4u",
   "name": "HDHub4u",
-  "version": "1.5",
+  "version": "1.6",
   "description": "Movies & Series streaming provider (English). Extended addon support.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

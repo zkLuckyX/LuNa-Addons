@@ -35,7 +35,7 @@ function getInfo() {
   return {
     name: '4K HDHub', lang: 'en', baseUrl: 'https://4khdhub.link',
     logo: 'https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/fourkhdhub/logo.png',
-    type: 'movie', version: '1.4',
+    type: 'movie', version: '1.5',
     skipTimings: {
       provider: 'theintrodb',
       baseUrl: 'https://api.theintrodb.org/v4',
@@ -147,6 +147,7 @@ function _epHrefs(url) {
 var _TMDB = 'https://api.themoviedb.org/3';
 var _STILL = 'https://image.tmdb.org/t/p/w300';
 var _POSTER = 'https://image.tmdb.org/t/p/w500';
+var _BACKDROP = 'https://image.tmdb.org/t/p/w1280';
 
 var _tmdbDead = false;
 function _tj(url) {
@@ -159,40 +160,76 @@ function _tj(url) {
     .catch(function () { _tmdbDead = true; return null; });
 }
 
+function _normTitle(s) {
+  return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/^\s+|\s+$/g, '');
+}
+
+function _stripArticle(s) {
+  return _normTitle(s).replace(/^(the|a|an)\s+/, '');
+}
+
+function _pickTmdbMatch(res, q, year) {
+  if (!res || !res.length) return null;
+  var nq = _normTitle(q);
+  var sq = _stripArticle(q);
+  var y = year ? String(year).slice(0, 4) : '';
+  var i, item, nt, no, dy;
+  if (y) {
+    for (i = 0; i < res.length; i++) {
+      item = res[i]; if (!item) continue;
+      nt = _normTitle(item.title || item.name || '');
+      no = _normTitle(item.original_title || item.original_name || '');
+      dy = String(item.release_date || item.first_air_date || '').slice(0, 4);
+      if (dy === y && (nt === nq || no === nq)) return item.id;
+    }
+    for (i = 0; i < res.length; i++) {
+      item = res[i]; if (!item) continue;
+      nt = _stripArticle(item.title || item.name || '');
+      no = _stripArticle(item.original_title || item.original_name || '');
+      dy = String(item.release_date || item.first_air_date || '').slice(0, 4);
+      if (dy === y && (nt === sq || no === sq)) return item.id;
+    }
+    return null;
+  }
+  for (i = 0; i < res.length; i++) {
+    item = res[i]; if (!item) continue;
+    nt = _normTitle(item.title || item.name || '');
+    no = _normTitle(item.original_title || item.original_name || '');
+    if (nt === nq || no === nq) return item.id;
+  }
+  return null;
+}
+
 function _tmdbFind(title, year, isTv) {
   var q = String(title || '').replace(/\bseason\b.*$/i, '').replace(/\(.*$/, '').trim();
-  return _tj(_TMDB + '/search/' + (isTv ? 'tv' : 'movie') + '?query=' + encodeURIComponent(q))
-    .then(function (j) {
-      var res = (j && j.results) || [];
-      if (!res.length) return null;
-      if (year) {
-        for (var i = 0; i < res.length; i++) {
-          var d = (res[i].first_air_date || res[i].release_date || '');
-          if (d.slice(0, 4) === String(year)) return res[i].id;
-        }
-      }
-      return res[0].id;
-    });
+  if (!q) return Promise.resolve(null);
+  var y = (year && /^\d{4}$/.test(String(year))) ? String(year) : '';
+  var url = _TMDB + '/search/' + (isTv ? 'tv' : 'movie') + '?query=' + encodeURIComponent(q);
+  if (y) url += (isTv ? '&first_air_date_year=' : '&year=') + encodeURIComponent(y);
+  return _tj(url).then(function (j) {
+    return _pickTmdbMatch((j && j.results) || [], q, y);
+  });
 }
 
 function getDetail(url, opts) {
   return _domains().then(function (d) {
     return _get(url, d.main + '/').then(function (html) {
-      var title = _trim((html.match(/<h1[^>]*class="page-title"[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '')
-        .replace(/<[^>]*>/g, '').split('(')[0];
-      title = _trim(title) || _trim((html.match(/<meta property="og:title" content="([^"]+)"/) || [])[1] || 'Untitled');
+      var rawH1 = htmlText((html.match(/<h1[^>]*class="page-title"[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '');
+      var ogTitle = htmlText((html.match(/<meta property="og:title" content="([^"]+)"/) || [])[1] || '');
+      var title = _trim(rawH1.split('(')[0]) || _trim(ogTitle.split('(')[0]) || 'Untitled';
       var poster = (html.match(/<meta property="og:image" content="([^"]+)"/) || [])[1] || null;
       var description = htmlText((html.match(/<p class="mt-4">([\s\S]*?)<\/p>/) || [])[1]
         || (html.match(/<meta name="description" content="([^"]+)"/) || [])[1] || '')
         .replace(/^watch trailer\s*/i, '');
-      var year = (html.match(/\b(19|20)\d{2}\b/) || [])[0] || null;
+      var year = ((rawH1.match(/\((19|20)\d{2}\)/) || ogTitle.match(/\((19|20)\d{2}\)/) || [])[0] || '').replace(/[()]/g, '') ||
+        ((rawH1.match(/\b(19|20)\d{2}\b/) || ogTitle.match(/\b(19|20)\d{2}\b/) || [])[0] || null);
       var tags = [];
       var tm; var tre = /class="badge badge-outline"[^>]*>([\s\S]*?)<\/span>/g;
       while ((tm = tre.exec(html)) !== null) tags.push(htmlText(tm[1]));
       // Season blocks settle it; the type badge (one per page) covers the rest.
       var isSeries = /season-item|episode-download-item/i.test(html)
         || tags.indexOf('Series') !== -1;
-      var titleSeasonM = htmlText((html.match(/<h1[^>]*class="page-title"[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '').match(/(?:season\s*0*|\bS0*)(\d{1,2})\b/i);
+      var titleSeasonM = rawH1.match(/(?:season\s*0*|\bS0*)(\d{1,2})\b/i);
       var titleSeason = titleSeasonM ? parseInt(titleSeasonM[1], 10) : 1;
       var episodes = isSeries ? _seriesEpisodes(html, titleSeason) : _movieEpisode(html, title);
       // drop release-quality tokens from the scraped genre fallback
@@ -242,6 +279,22 @@ function getDetail(url, opts) {
               base.genres = info.genres.map(function (g) { return g.name; });
             }
             if (info.poster_path) base.cover = _POSTER + info.poster_path;
+            if (info.backdrop_path) {
+              base.backdrop = _BACKDROP + info.backdrop_path;
+              base.banner = base.backdrop;
+            }
+            if (info.imdb_id && /^tt\d+$/i.test(String(info.imdb_id))) {
+              base.imdbId = String(info.imdb_id);
+            }
+          }
+          if (!isSeries) {
+            var movieThumb = base.backdrop || base.cover || null;
+            if (movieThumb && episodes.length) {
+              base.episodes = episodes.map(function (e) {
+                return { id: e.id, number: e.number, title: e.title, url: e.url, thumbnail: movieThumb };
+              });
+            }
+            return base;
           }
           var meta = {};
           for (var i = 1; i < all.length; i++) {

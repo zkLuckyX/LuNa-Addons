@@ -1,7 +1,7 @@
 {
   "id": "com.luna.addon.toonplay",
   "name": "ToonPlay",
-  "version": "1.1",
+  "version": "1.2",
   "description": "Anime, cartoons, and movies from toonplay.in with real seasons, episodes, and direct MP4 streams.",
   "type": "PROVIDER_REPO",
   "ecosystem": "luna",

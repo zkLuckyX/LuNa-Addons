@@ -19,19 +19,19 @@ If you only want a specific feed:
 
 There are 13 addons right now under `addons/`:
 
-- **hicine** (`1.5`) — Movies, series and anime with episodes, season info, direct links and skip timings.
-- **moviebox-redesign** (`1.3`) — MovieBox provider with home rows, search, multi-season episodes, subtitles and skip timings.
+- **hicine** (`1.6`) — Movies, series and anime with episodes, season info, direct links, backdrops and skip timings.
+- **moviebox-redesign** (`1.4`) — MovieBox provider with home rows, search, multi-season episodes, subtitles and skip timings.
 - **anipm-redesign** (`1.4`) — Anime catalog with season-grouped episodes, sub/dub streams, subtitles and AniSkip timings.
 - **atsu** (`1.1`) — Manga and novel reader with trending lists, chapters and page viewer (marked NSFW).
-- **toonplay** (`1.1`) — Anime, cartoons, movies and series in English, Hindi, Tamil and Telugu.
+- **toonplay** (`1.2`) — Anime, cartoons, movies and series in English, Hindi, Tamil and Telugu.
 - **animerulz** (`1.1`) — Multi-language anime catalog (English, Hindi, Tamil, Telugu) with direct playback.
 - **reanime** (`1.1`) — Anime shows and movies organized by season and episode.
 - **aniyan** (`1.1`) — Anime catalog with episode lists and direct HLS streams.
 - **matchdekho** (`1.3`) — Live cricket and football matches with channel picker and HLS/DASH ClearKey support.
-- **hdhub4u** (`1.5`) — English and Hindi movies and series.
-- **multimovies** (`1.3`) — Hindi-focused movies, series and anime.
-- **fourkhdhub** (`1.4`) — Movies and series, mostly higher-quality releases.
-- **vegamovies** (`1.4`) — Hindi and dual-audio movies and series.
+- **hdhub4u** (`1.6`) — English and Hindi movies and series.
+- **multimovies** (`1.4`) — Hindi-focused movies, series and anime.
+- **fourkhdhub** (`1.5`) — Movies and series, mostly higher-quality releases.
+- **vegamovies** (`1.5`) — Hindi and dual-audio movies and series.
 
 Each addon folder has its `manifest.json` and `provider.js`, plus a local `logo.png` (addons without one use a hosted icon URL).
 

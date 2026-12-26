@@ -36,7 +36,7 @@ function getInfo() {
   return {
     name: 'VegaMovies', lang: 'hi', baseUrl: DEFAULT_MAIN,
     logo: 'https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/vegamovies/logo.png',
-    type: 'movie', version: '1.4',
+    type: 'movie', version: '1.5',
     skipTimings: {
       provider: 'theintrodb',
       baseUrl: 'https://api.theintrodb.org/v4',
@@ -203,6 +203,8 @@ function _movieLinks(html) {
 }
 
 var _TMDB = 'https://api.themoviedb.org/3';
+var _POSTER = 'https://image.tmdb.org/t/p/w500';
+var _BACKDROP = 'https://image.tmdb.org/t/p/w1280';
 var _tmdbDead = false;
 function _tj(url) {
   if (_tmdbDead) return Promise.resolve(null);
@@ -213,21 +215,52 @@ function _tj(url) {
     })
     .catch(function () { _tmdbDead = true; return null; });
 }
+function _normTitle(s) {
+  return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/^\s+|\s+$/g, '');
+}
+function _stripArticle(s) {
+  return _normTitle(s).replace(/^(the|a|an)\s+/, '');
+}
+function _pickTmdbMatch(res, q, year) {
+  if (!res || !res.length) return null;
+  var nq = _normTitle(q);
+  var sq = _stripArticle(q);
+  var y = year ? String(year).slice(0, 4) : '';
+  var i, item, nt, no, dy;
+  if (y) {
+    for (i = 0; i < res.length; i++) {
+      item = res[i]; if (!item) continue;
+      nt = _normTitle(item.title || item.name || '');
+      no = _normTitle(item.original_title || item.original_name || '');
+      dy = String(item.release_date || item.first_air_date || '').slice(0, 4);
+      if (dy === y && (nt === nq || no === nq)) return item.id;
+    }
+    for (i = 0; i < res.length; i++) {
+      item = res[i]; if (!item) continue;
+      nt = _stripArticle(item.title || item.name || '');
+      no = _stripArticle(item.original_title || item.original_name || '');
+      dy = String(item.release_date || item.first_air_date || '').slice(0, 4);
+      if (dy === y && (nt === sq || no === sq)) return item.id;
+    }
+    return null;
+  }
+  for (i = 0; i < res.length; i++) {
+    item = res[i]; if (!item) continue;
+    nt = _normTitle(item.title || item.name || '');
+    no = _normTitle(item.original_title || item.original_name || '');
+    if (nt === nq || no === nq) return item.id;
+  }
+  return null;
+}
 function _tmdbFind(title, year, isTv) {
   var q = String(title || '').replace(/\bseason\b.*$/i, '').replace(/\(.*$/, '').trim();
   if (!q) return Promise.resolve(null);
-  return _tj(_TMDB + '/search/' + (isTv ? 'tv' : 'movie') + '?query=' + encodeURIComponent(q))
-    .then(function (j) {
-      var res = (j && j.results) || [];
-      if (!res.length) return null;
-      if (year) {
-        for (var i = 0; i < res.length; i++) {
-          var dt = (res[i].first_air_date || res[i].release_date || '');
-          if (dt.slice(0, 4) === String(year)) return res[i].id;
-        }
-      }
-      return res[0].id;
-    });
+  var y = (year && /^\d{4}$/.test(String(year))) ? String(year) : '';
+  var url = _TMDB + '/search/' + (isTv ? 'tv' : 'movie') + '?query=' + encodeURIComponent(q);
+  if (y) url += (isTv ? '&first_air_date_year=' : '&year=') + encodeURIComponent(y);
+  return _tj(url).then(function (j) {
+    return _pickTmdbMatch((j && j.results) || [], q, y);
+  });
 }
 
 function getDetail(url, opts) {
@@ -243,7 +276,8 @@ function getDetail(url, opts) {
         (html.match(/SYNOPSIS\/PLOT[\s\S]{0,80}?<\/h3>\s*<p[^>]*>([\s\S]*?)<\/p>/i) || [])[1] ||
         (html.match(/<meta name="description" content="([^"]+)"/) || [])[1] || '');
       var year = ((title.match(/\((19|20)\d{2}\)/) || [])[0] || '').replace(/[()]/g, '') ||
-        ((htmlText(rawPageTitle).match(/\((19|20)\d{2}\)/) || [])[0] || '').replace(/[()]/g, '') || null;
+        ((htmlText(rawPageTitle).match(/\((19|20)\d{2}\)/) || [])[0] || '').replace(/[()]/g, '') ||
+        ((htmlText(rawPageTitle).match(/\b(19|20)\d{2}\b/) || [])[0] || null);
       var tsM = htmlText(rawPageTitle).match(/(?:Season\s*0*|\bS0*)(\d{1,2})\b/i);
       var titleSeason = tsM ? (parseInt(tsM[1], 10) || 1) : 1;
 
@@ -275,11 +309,34 @@ function getDetail(url, opts) {
       return p.then(function (detail) {
         if (!opts || opts.withTmdb !== true) return detail;
         return _tmdbFind(title, year, isSeries).then(function (id) {
-          if (id) {
-            detail.tmdbId = parseInt(id, 10);
-            detail.tmdbIsTv = !!isSeries;
-          }
-          return detail;
+          if (!id) return detail;
+          detail.tmdbId = parseInt(id, 10);
+          detail.tmdbIsTv = !!isSeries;
+          return _tj(_TMDB + '/' + (isSeries ? 'tv' : 'movie') + '/' + id).then(function (info) {
+            if (info) {
+              if (info.overview) detail.description = info.overview;
+              if (info.genres && info.genres.length) {
+                detail.genres = info.genres.map(function (g) { return g.name; });
+              }
+              if (info.poster_path) detail.cover = _POSTER + info.poster_path;
+              if (info.backdrop_path) {
+                detail.backdrop = _BACKDROP + info.backdrop_path;
+                detail.banner = detail.backdrop;
+              }
+              if (info.imdb_id && /^tt\d+$/i.test(String(info.imdb_id))) {
+                detail.imdbId = String(info.imdb_id);
+              }
+            }
+            if (!isSeries && detail.episodes && detail.episodes.length) {
+              var movieThumb = detail.backdrop || detail.cover || null;
+              if (movieThumb) {
+                detail.episodes = detail.episodes.map(function (e) {
+                  return { id: e.id, number: e.number, title: e.title, url: e.url, thumbnail: movieThumb };
+                });
+              }
+            }
+            return detail;
+          });
         }).catch(function () { return detail; });
       });
     });

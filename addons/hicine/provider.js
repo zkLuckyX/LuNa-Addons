@@ -22,7 +22,7 @@ function getInfo() {
     baseUrl: BASE_URL,
     logo: LOGO_URL,
     type: 'movie',
-    version: '1.5',
+    version: '1.6',
     skipTimings: {
       provider: 'theintrodb',
       baseUrl: 'https://api.theintrodb.org/v4',
@@ -117,7 +117,7 @@ function _mapItem(raw) {
   var id = String(raw.id);
   var isSeries = String(raw.kind || '').toLowerCase() === 'series' || Boolean(raw.season);
   var url = _titleUrl(id);
-  return {
+  var item = {
     id: url,
     title: _trim(raw.title || raw.full || 'Untitled'),
     cover: _abs(raw.poster || null),
@@ -126,6 +126,10 @@ function _mapItem(raw) {
     year: raw.year ? String(raw.year) : null,
     sourceId: SOURCE_ID
   };
+  if (raw.imdb && /^tt\d+$/i.test(String(raw.imdb))) {
+    item.imdbId = String(raw.imdb);
+  }
+  return item;
 }
 
 function _mapItems(list) {
@@ -373,7 +377,7 @@ function _seriesEpisodes(groups, id, pageUrl) {
   }).catch(function () { return []; });
 }
 
-function _movieEpisodes(groups, id, title) {
+function _movieEpisodes(groups, id, title, thumb) {
   var list = [];
   for (var i = 0; i < groups.length; i++) {
     var g = groups[i];
@@ -385,12 +389,14 @@ function _movieEpisodes(groups, id, title) {
     });
   }
   if (!list.length) return [];
-  return [{
+  var ep = {
     id: 'movie',
     number: 1,
     title: title || 'Movie',
     url: _pack('hicm://', { id: id, groups: list.slice(0, 6) })
-  }];
+  };
+  if (thumb) ep.thumbnail = thumb;
+  return [ep];
 }
 
 function getDetail(url, opts) {
@@ -405,25 +411,28 @@ function getDetail(url, opts) {
     var isSeries = String(data.kind || '').toLowerCase() === 'series';
     var title = _trim(data.title || meta.name || data.full || 'Untitled');
     var groups = (data && data.groups) || [];
-    var year = data.year ? String(data.year) : null;
+    var year = data.year ? String(data.year) : (meta.year ? String(meta.year) : null);
     if (!year && data.full) {
       var ym = String(data.full).match(/\b(19|20)\d{2}\b/);
       if (ym) year = ym[0];
     }
+    var cover = _abs(meta.poster || data.poster || null);
+    var backdrop = _abs(meta.background || null);
+    var genres = Array.isArray(meta.genres) ? meta.genres : [];
 
     var epsJob = isSeries
       ? _seriesEpisodes(groups, id, pageUrl)
-      : Promise.resolve(_movieEpisodes(groups, id, title));
+      : Promise.resolve(_movieEpisodes(groups, id, title, backdrop || cover));
 
     return epsJob.then(function (episodes) {
       var detail = {
         id: pageUrl,
         title: title,
-        cover: _abs(meta.poster || null),
+        cover: cover,
         url: pageUrl,
         description: _trim(meta.description || data.plot || ''),
         status: 'unknown',
-        genres: [],
+        genres: genres,
         studios: [],
         type: isSeries ? 'series' : 'movie',
         sourceId: SOURCE_ID,
@@ -432,6 +441,14 @@ function getDetail(url, opts) {
         subCount: episodes.length,
         dubCount: 0
       };
+      if (backdrop) {
+        detail.backdrop = backdrop;
+        detail.banner = backdrop;
+      }
+      if (meta.logo) {
+        var logo = _abs(meta.logo);
+        if (logo) detail.logo = logo;
+      }
       if (data.imdb && /^tt\d+$/i.test(String(data.imdb))) {
         detail.imdbId = String(data.imdb);
       }

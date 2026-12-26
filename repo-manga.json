@@ -2,7 +2,7 @@
   "id": "com.luna.addons.manga",
   "name": "LuNa Manga",
   "description": "Manga and comics addon feed for LuNa, maintained by zkLuckyX.",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "manifestVersion": 1,
   "url": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/repo-manga.json",
   "website": "https://github.com/zkLuckyX/LuNa-Addons",
