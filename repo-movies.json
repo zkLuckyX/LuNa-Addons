@@ -2,7 +2,7 @@
   "id": "com.luna.addons.movies",
   "name": "LuNa Movies & Series",
   "description": "Movies and web series addon feed for LuNa, maintained by zkLuckyX.",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "manifestVersion": 1,
   "url": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/repo-movies.json",
   "website": "https://github.com/zkLuckyX/LuNa-Addons",

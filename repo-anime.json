@@ -2,7 +2,7 @@
   "id": "com.luna.addons.anime",
   "name": "LuNa Anime",
   "description": "Anime addon feed for LuNa, maintained by zkLuckyX.",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "manifestVersion": 1,
   "url": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/repo-anime.json",
   "website": "https://github.com/zkLuckyX/LuNa-Addons",
@@ -129,8 +129,8 @@
       "slug": "reanime",
       "id": "com.luna.addon.reanime",
       "name": "Re:ANIME",
-      "version": "1.1",
-      "description": "Anime catalog with seasons, episodes, and direct streams from reanime.cz.",
+      "version": "1.2",
+      "description": "Anime catalog with seasons, episodes, and FlixCloud embed servers from reanime.cz.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://reanime.cz/favicon.ico",
@@ -152,7 +152,7 @@
       "supportsDirectDownload": true,
       "safetyParam": null,
       "skipTimings": null,
-      "bytes": 1259,
+      "bytes": 1268,
       "catalogs": [
         {
           "type": "anime",

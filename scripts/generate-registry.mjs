@@ -129,7 +129,7 @@ function buildRepoFeed({ id, name, description, url, list }) {
     id,
     name,
     description,
-    version: '1.0.8',
+    version: '1.0.9',
     manifestVersion: 1,
     url,
     website: 'https://github.com/zkLuckyX/LuNa-Addons',
