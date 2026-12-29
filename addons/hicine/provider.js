@@ -22,7 +22,7 @@ function getInfo() {
     baseUrl: BASE_URL,
     logo: LOGO_URL,
     type: 'movie',
-    version: '1.6',
+    version: '1.7',
     skipTimings: {
       provider: 'theintrodb',
       baseUrl: 'https://api.theintrodb.org/v4',
@@ -252,12 +252,34 @@ function _groupQualityRank(g) {
   return 4;
 }
 
+function _audioTag(text) {
+  var s = String(text || '');
+  if (/\bDDP[ .]?5(?:\.1)?\b/i.test(s)) return 'DDP5.1';
+  if (/\bDD[ .]?5(?:\.1)?\b/i.test(s)) return 'DD5.1';
+  if (/\bE-?AC-?3\b/i.test(s)) return 'EAC3';
+  if (/\bDDP(?:\d(?:\.\d)?)?\b/i.test(s)) return 'DDP';
+  if (/\bDD\d(?:\.\d)?\b/i.test(s)) return 'DD';
+  if (/\bAC-?3\b/i.test(s)) return 'AC3';
+  if (/\bTRUEHD\b/i.test(s)) return 'TrueHD';
+  if (/\bATMOS\b/i.test(s)) return 'Atmos';
+  if (/\bDTS(?:-?HD)?\b/i.test(s)) return 'DTS';
+  if (/\bAAC\b/i.test(s)) return 'AAC';
+  return '';
+}
+
+function _isSurroundAudio(tagOrLabel) {
+  return /\b(?:DDP(?:\d(?:\.\d)?)?|DD\d(?:\.\d)?|E-?AC-?3|AC-?3|TRUEHD|ATMOS|DTS(?:-?HD)?)\b/i.test(String(tagOrLabel || ''));
+}
+
 function _packGroupMeta(g) {
-  return {
+  var meta = {
     k: String(g.k),
     quality: g.quality || _quality(g.head) || 'auto',
     size: g.size || ''
   };
+  var audio = _audioTag(g.head);
+  if (audio) meta.audio = audio;
+  return meta;
 }
 
 function _seriesEpisodes(groups, id, pageUrl) {
@@ -335,6 +357,7 @@ function _seriesEpisodes(groups, id, pageUrl) {
       var season = res2.season;
       var qLabel = res2.group.quality || _quality(res2.group.head) || 'auto';
       var szLabel = res2.group.size || '';
+      var auLabel = _audioTag(res2.group.head);
       for (var j2 = 0; j2 < res2.items.length; j2++) {
         var it = res2.items[j2];
         var picked = _pickHost(it && it.hosts);
@@ -347,11 +370,13 @@ function _seriesEpisodes(groups, id, pageUrl) {
           map[key] = { season: season, ep: epNum, hosts: [] };
           order.push(key);
         }
-        map[key].hosts.push({
+        var hMeta = {
           k: String(picked.k),
           quality: qLabel,
           size: szLabel
-        });
+        };
+        if (auLabel) hMeta.audio = auLabel;
+        map[key].hosts.push(hMeta);
       }
     }
     order.sort(function (a, b) {
@@ -382,11 +407,7 @@ function _movieEpisodes(groups, id, title, thumb) {
   for (var i = 0; i < groups.length; i++) {
     var g = groups[i];
     if (!g || !g.k || (g.zip && g.zip.length)) continue;
-    list.push({
-      k: String(g.k),
-      quality: g.quality || _quality(g.head) || 'auto',
-      size: g.size || ''
-    });
+    list.push(_packGroupMeta(g));
   }
   if (!list.length) return [];
   var ep = {
@@ -491,20 +512,22 @@ function _src(url, quality, label) {
   };
 }
 
-function _labelFor(opt, quality, size) {
+function _labelFor(opt, quality, size, audio) {
   var server = _trim(opt.name || opt.id || 'Server');
   var out = 'Hicine [' + server + ']';
   if (quality && quality !== 'auto') out += ' ' + quality;
+  if (audio) out += ' [' + audio + ']';
   if (size) out += ' [' + size + ']';
   return out;
 }
 
-function _resolveHost(hostKey, quality, size, pageUrl) {
+function _resolveHost(hostKey, quality, size, pageUrl, audio) {
   return _getJson('/hapi/dl?k=' + encodeURIComponent(hostKey), pageUrl, 8000).then(function (dj) {
     var options = (dj && dj.options) || [];
     if (!options.length) return [];
     var q = quality || _quality(dj && dj.file) || 'auto';
     var sz = size || (dj && dj.size) || '';
+    var au = audio || _audioTag(dj && dj.file) || '';
     var jobs = [];
     for (var i = 0; i < options.length; i++) {
       (function (opt) {
@@ -514,7 +537,7 @@ function _resolveHost(hostKey, quality, size, pageUrl) {
         jobs.push(_getRedirect('/hapi/go?k=' + encodeURIComponent(opt.k) + '&' + GATE_QS, pageUrl).then(function (loc) {
           if (!loc || !/^https?:\/\//i.test(loc) || _isBadHost(loc, opt.id, opt.name)) return null;
           var finalUrl = isPixel ? _toPixelDirect(loc) : loc;
-          return _src(finalUrl, q, _labelFor(opt, q, sz));
+          return _src(finalUrl, q, _labelFor(opt, q, sz, au));
         }));
       })(options[i]);
     }
@@ -544,12 +567,20 @@ function _finalize(lists) {
       var s = arr[j];
       if (s && s.url && !seen[s.url]) {
         seen[s.url] = 1;
-        out.push({ s: s, i: out.length, t: _seekTier(s) });
+        out.push({
+          s: s,
+          i: out.length,
+          a: _isSurroundAudio(s.label) ? 1 : 0,
+          t: _seekTier(s)
+        });
       }
     }
   }
   if (!out.length) throw new Error('Hicine: no playable streams resolved');
-  out.sort(function (a, b) { return a.t !== b.t ? a.t - b.t : a.i - b.i; });
+  out.sort(function (a, b) {
+    if (a.a !== b.a) return a.a - b.a;
+    return a.t !== b.t ? a.t - b.t : a.i - b.i;
+  });
   return out.map(function (x) { return x.s; });
 }
 
@@ -564,7 +595,7 @@ function getVideoSources(episodeUrl) {
     var jobs = [];
     if (hasHosts) {
       for (var i = 0; i < ep.hosts.length; i++) {
-        jobs.push(_resolveHost(ep.hosts[i].k, ep.hosts[i].quality, ep.hosts[i].size, epRef));
+        jobs.push(_resolveHost(ep.hosts[i].k, ep.hosts[i].quality, ep.hosts[i].size, epRef, ep.hosts[i].audio));
       }
     }
     if (hasExtras) {
@@ -584,7 +615,7 @@ function getVideoSources(episodeUrl) {
             }
             var picked = _pickHost(match && match.hosts);
             if (!picked) return [];
-            return _resolveHost(picked.k, eg.quality, eg.size, epRef);
+            return _resolveHost(picked.k, eg.quality, eg.size, epRef, eg.audio);
           }));
         })(ep.extraGroups[e]);
       }
@@ -600,7 +631,7 @@ function getVideoSources(episodeUrl) {
         var items = (gj && gj.items) || [];
         var picked = _pickHost(items[0] && items[0].hosts);
         if (!picked) return [];
-        return _resolveHost(picked.k, g.quality, g.size, mvRef);
+        return _resolveHost(picked.k, g.quality, g.size, mvRef, g.audio);
       });
     })).then(_finalize);
   }

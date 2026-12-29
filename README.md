@@ -17,12 +17,13 @@ If you only want a specific feed:
 
 ## What's inside
 
-There are 13 addons right now under `addons/`:
+There are 14 addons right now under `addons/`:
 
-- **hicine** (`1.6`) — Movies, series and anime with episodes, season info, direct links, backdrops and skip timings.
-- **moviebox-redesign** (`1.4`) — MovieBox provider with home rows, search, multi-season episodes, subtitles and skip timings.
+- **hicine** (`1.7`) — Movies, series and anime with episodes, season info, direct links, audio tags, backdrops and skip timings.
+- **moviebox-redesign** (`1.6`) — MovieBox provider with home rows, improved search, multi-season episodes, subtitles and skip timings.
 - **anipm-redesign** (`1.4`) — Anime catalog with season-grouped episodes, sub/dub streams, subtitles and AniSkip timings.
 - **atsu** (`1.5`) — Manga and novel reader with latest, trending and binge-worthy lists, chapters and page viewer (marked NSFW).
+- **mangadex-api** (`2.0`) — Official MangaDex API v5 catalog with 12 feeds, filters, related titles, chapter lists and mirror fallback (22 languages).
 - **toonplay** (`1.2`) — Anime, cartoons, movies and series in English, Hindi, Tamil and Telugu.
 - **animerulz** (`1.1`) — Multi-language anime catalog (English, Hindi, Tamil, Telugu) with direct playback.
 - **reanime** (`1.2`) — Anime shows and movies organized by season and episode with embed servers.

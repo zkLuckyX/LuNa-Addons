@@ -1,0 +1,135 @@
+{
+  "id": "com.luna.addon.mangadex-api",
+  "name": "MangaDex API",
+  "version": "2.0",
+  "description": "Full MangaDex v5 client: 12 catalogs, operator search (tags, authors, language, year, status, ratings), multi-language chapter feeds, related titles, statistics, and MangaDex@Home pages with fallback mirrors.",
+  "type": "PROVIDER_REPO",
+  "ecosystem": "luna",
+  "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/mangadex-api",
+  "websiteUrl": "https://mangadex.org",
+  "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/mangadex-api/logo.png",
+  "defaultReferer": "https://mangadex.org/",
+  "defaultOrigin": "https://mangadex.org",
+  "contentType": "manga",
+  "types": [
+    "manga"
+  ],
+  "catalogs": [
+    {
+      "type": "manga",
+      "id": "mangadex_popular",
+      "name": "Popular"
+    },
+    {
+      "type": "manga",
+      "id": "mangadex_trending",
+      "name": "Trending This Week"
+    },
+    {
+      "type": "manga",
+      "id": "mangadex_latest",
+      "name": "Latest Updates"
+    },
+    {
+      "type": "manga",
+      "id": "mangadex_recently_updated",
+      "name": "Recently Updated"
+    },
+    {
+      "type": "manga",
+      "id": "mangadex_top_rated",
+      "name": "Top Rated"
+    },
+    {
+      "type": "manga",
+      "id": "mangadex_newest",
+      "name": "Recently Added"
+    },
+    {
+      "type": "manga",
+      "id": "mangadex_completed",
+      "name": "Completed & Well Rated"
+    },
+    {
+      "type": "manga",
+      "id": "mangadex_oneshots",
+      "name": "Oneshots"
+    },
+    {
+      "type": "manga",
+      "id": "mangadex_manhwa",
+      "name": "Manhwa"
+    },
+    {
+      "type": "manga",
+      "id": "mangadex_manhua",
+      "name": "Manhua"
+    },
+    {
+      "type": "manga",
+      "id": "mangadex_doujinshi",
+      "name": "Doujinshi"
+    },
+    {
+      "type": "manga",
+      "id": "mangadex_random",
+      "name": "Random Pick"
+    }
+  ],
+  "capabilities": [
+    "catalog",
+    "meta",
+    "chapters",
+    "pages",
+    "providers",
+    "search",
+    "filters",
+    "genres",
+    "related",
+    "random",
+    "languages"
+  ],
+  "providers": [
+    {
+      "id": "mangadex-api",
+      "name": "MangaDex API",
+      "types": [
+        "manga"
+      ],
+      "languages": [
+        "en",
+        "es",
+        "es-la",
+        "pt-br",
+        "pt",
+        "fr",
+        "de",
+        "it",
+        "ru",
+        "uk",
+        "pl",
+        "tr",
+        "ar",
+        "id",
+        "vi",
+        "th",
+        "zh",
+        "zh-hk",
+        "ja",
+        "ko",
+        "hi",
+        "nl"
+      ],
+      "url": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/mangadex-api/provider.js",
+      "format": "js",
+      "logo": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/mangadex-api/logo.png",
+      "description": "Official MangaDex API v5 catalog, chapter feed, related titles, and MangaDex@Home reader with mirror fallback.",
+      "enabled": true,
+      "isNsfw": false,
+      "defaultReferer": "https://mangadex.org/",
+      "defaultOrigin": "https://mangadex.org"
+    }
+  ],
+  "supportsDirectDownload": true,
+  "isNsfw": false
+}

@@ -10,7 +10,7 @@ if (!fs.existsSync(ADDONS_DIR)) {
   process.exit(1);
 }
 
-const PREFERRED_ORDER = ['hicine', 'moviebox-redesign', 'anipm-redesign', 'atsu', 'toonplay', 'animerulz', 'reanime', 'aniyan', 'matchdekho', 'hdhub4u', 'multimovies', 'fourkhdhub', 'vegamovies'];
+const PREFERRED_ORDER = ['hicine', 'moviebox-redesign', 'anipm-redesign', 'atsu', 'mangadex-api', 'toonplay', 'animerulz', 'reanime', 'aniyan', 'matchdekho', 'hdhub4u', 'multimovies', 'fourkhdhub', 'vegamovies'];
 
 const entries = fs
   .readdirSync(ADDONS_DIR, { withFileTypes: true })
@@ -129,7 +129,7 @@ function buildRepoFeed({ id, name, description, url, list }) {
     id,
     name,
     description,
-    version: '1.0.9',
+    version: '1.0.10',
     manifestVersion: 1,
     url,
     website: 'https://github.com/zkLuckyX/LuNa-Addons',

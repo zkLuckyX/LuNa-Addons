@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-26",
-  "count": 13,
+  "generatedAt": "2026-12-29",
+  "count": 14,
   "addons": [
     {
       "slug": "hicine",
       "id": "com.luna.addon.hicine",
       "name": "Hicine",
-      "version": "1.6",
+      "version": "1.7",
       "description": "Movies, series and anime catalog from hicine.one with full season/episode lists, direct R2/Pixeldrain streams, and skip timings.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
@@ -54,7 +54,7 @@
       "slug": "moviebox-redesign",
       "id": "com.luna.addon.moviebox-redesign",
       "name": "MovieBox Redesign",
-      "version": "1.4",
+      "version": "1.6",
       "description": "MovieBox provider with full home rows, search, multi-season episode lists, direct MP4/HLS/DASH streams, subtitles, and skip timings.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
@@ -188,6 +188,129 @@
       "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/atsu/provider.js",
       "rawUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/atsu/manifest.json",
       "bytes": 1719
+    },
+    {
+      "slug": "mangadex-api",
+      "id": "com.luna.addon.mangadex-api",
+      "name": "MangaDex API",
+      "version": "2.0",
+      "description": "Full MangaDex v5 client: 12 catalogs, operator search (tags, authors, language, year, status, ratings), multi-language chapter feeds, related titles, statistics, and MangaDex@Home pages with fallback mirrors.",
+      "type": "PROVIDER_REPO",
+      "ecosystem": "luna",
+      "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/mangadex-api",
+      "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/mangadex-api/logo.png",
+      "providersCount": 1,
+      "types": [
+        "manga"
+      ],
+      "contentType": "manga",
+      "catalogs": [
+        {
+          "type": "manga",
+          "id": "mangadex_popular",
+          "name": "Popular"
+        },
+        {
+          "type": "manga",
+          "id": "mangadex_trending",
+          "name": "Trending This Week"
+        },
+        {
+          "type": "manga",
+          "id": "mangadex_latest",
+          "name": "Latest Updates"
+        },
+        {
+          "type": "manga",
+          "id": "mangadex_recently_updated",
+          "name": "Recently Updated"
+        },
+        {
+          "type": "manga",
+          "id": "mangadex_top_rated",
+          "name": "Top Rated"
+        },
+        {
+          "type": "manga",
+          "id": "mangadex_newest",
+          "name": "Recently Added"
+        },
+        {
+          "type": "manga",
+          "id": "mangadex_completed",
+          "name": "Completed & Well Rated"
+        },
+        {
+          "type": "manga",
+          "id": "mangadex_oneshots",
+          "name": "Oneshots"
+        },
+        {
+          "type": "manga",
+          "id": "mangadex_manhwa",
+          "name": "Manhwa"
+        },
+        {
+          "type": "manga",
+          "id": "mangadex_manhua",
+          "name": "Manhua"
+        },
+        {
+          "type": "manga",
+          "id": "mangadex_doujinshi",
+          "name": "Doujinshi"
+        },
+        {
+          "type": "manga",
+          "id": "mangadex_random",
+          "name": "Random Pick"
+        }
+      ],
+      "languages": [
+        "en",
+        "es",
+        "es-la",
+        "pt-br",
+        "pt",
+        "fr",
+        "de",
+        "it",
+        "ru",
+        "uk",
+        "pl",
+        "tr",
+        "ar",
+        "id",
+        "vi",
+        "th",
+        "zh",
+        "zh-hk",
+        "ja",
+        "ko",
+        "hi",
+        "nl"
+      ],
+      "capabilities": [
+        "catalog",
+        "meta",
+        "chapters",
+        "pages",
+        "providers",
+        "search",
+        "filters",
+        "genres",
+        "related",
+        "random",
+        "languages"
+      ],
+      "safetyParam": null,
+      "skipTimings": null,
+      "supportsDirectDownload": true,
+      "manifestPath": "addons/mangadex-api/manifest.json",
+      "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/mangadex-api/manifest.json",
+      "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/mangadex-api/provider.js",
+      "rawUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/mangadex-api/manifest.json",
+      "bytes": 3175
     },
     {
       "slug": "toonplay",

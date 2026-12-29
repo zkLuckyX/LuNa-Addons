@@ -130,5 +130,14 @@
     "language": "English",
     "summary": "Read manga, manhwa, and novels from atsu.moe with chapter lists and page viewer.",
     "playback": "Manga reader"
+  },
+  "mangadex-api": {
+    "bestFor": [
+      "Manga"
+    ],
+    "status": "live",
+    "language": "Multi-language (22)",
+    "summary": "Official MangaDex API v5 catalog with 12 feeds, filters, related titles, chapter lists, and mirror fallback.",
+    "playback": "Manga reader"
   }
 }
