@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LuNa Addons</title>
-  <meta name="description" content="Simple catalog of addons for LuNa organized by Movies, Anime, TV Series, Sports, Manga, Novels, and Other." />
+  <meta name="description" content="Simple catalog of addons for LuNa organized by Movies, Anime, TV Series, Sports, and Other." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -641,8 +641,6 @@
         <button type="button" data-nav-cat="Movies">Movies</button>
         <button type="button" data-nav-cat="Anime">Anime</button>
         <button type="button" data-nav-cat="Sports">Sports</button>
-        <button type="button" data-nav-cat="Manga">Manga</button>
-        <button type="button" data-nav-cat="Novels">Novels</button>
       </nav>
       <div class="topbar-cta">
         <a class="btn btn-primary" href="#catalog">Browse Addons</a>
@@ -662,7 +660,7 @@
       <div class="container">
         <h1>Pick your addons</h1>
         <p class="hero-lead">
-          Choose an addon from Movies, Anime, TV Series, Sports, Manga, Novels, or Other. Each card tells you plainly what it is for.
+          Choose an addon from Movies, Anime, TV Series, Sports, or Other. Each card tells you plainly what it is for.
         </p>
         <p class="hero-steps">
           To install: click Copy link, then open LuNa → Settings → Addons and paste it in.
@@ -680,8 +678,6 @@
             <button class="tab-btn" type="button" data-cat="Anime" role="tab" aria-selected="false">Anime</button>
             <button class="tab-btn" type="button" data-cat="TV Series" role="tab" aria-selected="false">TV Series</button>
             <button class="tab-btn" type="button" data-cat="Sports" role="tab" aria-selected="false">Sports</button>
-            <button class="tab-btn" type="button" data-cat="Manga" role="tab" aria-selected="false">Manga</button>
-            <button class="tab-btn" type="button" data-cat="Novels" role="tab" aria-selected="false">Novels</button>
             <button class="tab-btn" type="button" data-cat="Other" role="tab" aria-selected="false">Other</button>
           </div>
           <div class="toolbar-right">
@@ -715,9 +711,7 @@
       </div>
       <div class="footer-credits">
         <p>
-          Some addons are not solely mine and take inspiration from other projects: some manga addons use or are inspired by
-          <a href="https://manga-scrape-api.vercel.app/" target="_blank" rel="noopener noreferrer">manga-scrape-api.vercel.app</a>,
-          and some movie addons are inspired by
+          Some addons are not solely mine and take inspiration from other projects: some movie addons are inspired by
           <a href="https://github.com/Spyou/zangetsu-providers" target="_blank" rel="noopener noreferrer">Spyou/zangetsu-providers</a>.
           Almost every other addon was made by me.
         </p>
@@ -733,12 +727,6 @@
         'hicine',
         'moviebox-redesign',
         'anipm-redesign',
-        'mangadex-api',
-        'novelbuddy',
-        'atsu',
-        'asurascans',
-        'weebcentral',
-        'vortexscans',
         'toonplay',
         'animerulz',
         'reanime',
@@ -757,8 +745,6 @@
         { key: 'Anime', desc: 'Subbed, dubbed, and multi-language anime and cartoons.' },
         { key: 'TV Series', desc: 'Web series, TV shows, and Korean dramas.' },
         { key: 'Sports', desc: 'Live cricket and football matches.' },
-        { key: 'Manga', desc: 'Read manga, manhwa, and comics.', showWhenEmpty: true, emptyText: 'No manga addons added yet. Space is ready for upcoming manga addons.' },
-        { key: 'Novels', desc: 'Read light novels and web novels.', showWhenEmpty: true, emptyText: 'No novel addons added yet. Space is ready for upcoming novel addons.' },
         { key: 'Other', desc: 'Additional addons outside the main categories.' },
       ];
 
@@ -788,8 +774,6 @@
       const RECOMMENDED_BY_CATEGORY = {
         Movies: 'hicine',
         Anime: 'anipm-redesign',
-        Manga: 'mangadex-api',
-        Novels: 'novelbuddy',
       };
 
       function sortAddons(list, categoryKey = '') {
@@ -874,10 +858,6 @@
           if (!v) return;
           if (v.includes('sport') || v.includes('cricket') || v.includes('football') || v.includes('live tv')) {
             set.add('Sports');
-          } else if (v.includes('manga') || v.includes('manhwa') || v.includes('manhua') || v.includes('comic')) {
-            set.add('Manga');
-          } else if (v.includes('novel') || v.includes('light novel') || v.includes('webnovel') || v.includes('book')) {
-            set.add('Novels');
           } else if (v.includes('anime') || v.includes('cartoon')) {
             set.add('Anime');
           } else if (v.includes('movie') || v.includes('film')) {
@@ -916,14 +896,10 @@
       function getPrimaryCategory(entry) {
         const cats = getGuideInfo(entry).categories;
         if (cats.includes('Sports')) return 'Sports';
-        if (cats.includes('Manga') && !cats.includes('Movies') && !cats.includes('TV Series') && !cats.includes('Anime')) return 'Manga';
-        if (cats.includes('Novels') && !cats.includes('Movies') && !cats.includes('TV Series') && !cats.includes('Anime')) return 'Novels';
         if (cats.includes('Anime') && !cats.includes('Movies') && !cats.includes('TV Series')) return 'Anime';
         if (cats.includes('Movies')) return 'Movies';
         if (cats.includes('TV Series')) return 'TV Series';
         if (cats.includes('Anime')) return 'Anime';
-        if (cats.includes('Manga')) return 'Manga';
-        if (cats.includes('Novels')) return 'Novels';
         return 'Other';
       }
 

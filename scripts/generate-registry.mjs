@@ -10,7 +10,7 @@ if (!fs.existsSync(ADDONS_DIR)) {
   process.exit(1);
 }
 
-const PREFERRED_ORDER = ['hicine', 'moviebox-redesign', 'anipm-redesign', 'mangadex-api', 'novelbuddy', 'atsu', 'asurascans', 'weebcentral', 'vortexscans', 'toonplay', 'animerulz', 'reanime', 'aniyan', 'matchdekho', 'hdhub4u', 'multimovies', 'fourkhdhub', 'vegamovies'];
+const PREFERRED_ORDER = ['hicine', 'moviebox-redesign', 'anipm-redesign', 'toonplay', 'animerulz', 'reanime', 'aniyan', 'matchdekho', 'hdhub4u', 'multimovies', 'fourkhdhub', 'vegamovies'];
 
 const entries = fs
   .readdirSync(ADDONS_DIR, { withFileTypes: true })
@@ -87,9 +87,7 @@ const repoAddons = addons.filter((addon) => !REPO_EXCLUDED.has(addon.slug));
 const movieRepoAddons = repoAddons.filter(
   (addon) =>
     !addon.types.includes('anime') &&
-    !addon.types.includes('sports') &&
-    !addon.types.includes('manga') &&
-    !addon.types.includes('novel')
+    !addon.types.includes('sports')
 );
 const animeRepoAddons = repoAddons.filter((addon) => addon.types.includes('anime'));
 
@@ -129,7 +127,7 @@ function buildRepoFeed({ id, name, description, url, list }) {
     id,
     name,
     description,
-    version: '1.0.12',
+    version: '1.0.13',
     manifestVersion: 1,
     url,
     website: 'https://github.com/zkLuckyX/LuNa-Addons',
@@ -142,7 +140,7 @@ function buildRepoFeed({ id, name, description, url, list }) {
 const repo = buildRepoFeed({
   id: 'com.luna.addons',
   name: 'LuNa Addons',
-  description: 'Official LuNa addon catalog for movies, series, anime, manga and live sports, maintained by zkLuckyX.',
+  description: 'Official LuNa addon catalog for movies, series, anime, and live sports, maintained by zkLuckyX.',
   url: REPO_RAW_URL,
   list: repoAddons,
 });
@@ -163,35 +161,9 @@ const repoAnime = buildRepoFeed({
   list: animeRepoAddons,
 });
 
-const mangaRepoAddons = repoAddons.filter((addon) => addon.types.includes('manga'));
-const REPO_MANGA_FILE = path.resolve('repo-manga.json');
-const REPO_MANGA_RAW_URL = `${RAW_BASE}/repo-manga.json`;
-
-const repoManga = buildRepoFeed({
-  id: 'com.luna.addons.manga',
-  name: 'LuNa Manga',
-  description: 'Manga and comics addon feed for LuNa, maintained by zkLuckyX.',
-  url: REPO_MANGA_RAW_URL,
-  list: mangaRepoAddons,
-});
-
-const novelRepoAddons = repoAddons.filter((addon) => addon.types.includes('novel'));
-const REPO_NOVELS_FILE = path.resolve('repo-novels.json');
-const REPO_NOVELS_RAW_URL = `${RAW_BASE}/repo-novels.json`;
-
-const repoNovels = buildRepoFeed({
-  id: 'com.luna.addons.novels',
-  name: 'LuNa Novels',
-  description: 'Web novels and light novels addon feed for LuNa, maintained by zkLuckyX.',
-  url: REPO_NOVELS_RAW_URL,
-  list: novelRepoAddons,
-});
-
 fs.writeFileSync(OUTPUT_FILE, JSON.stringify(registry, null, 2) + '\n', 'utf8');
 fs.writeFileSync(REPO_FILE, JSON.stringify(repo, null, 2) + '\n', 'utf8');
 fs.writeFileSync(REPO_MOVIES_FILE, JSON.stringify(repoMovies, null, 2) + '\n', 'utf8');
 fs.writeFileSync(REPO_ANIME_FILE, JSON.stringify(repoAnime, null, 2) + '\n', 'utf8');
-fs.writeFileSync(REPO_MANGA_FILE, JSON.stringify(repoManga, null, 2) + '\n', 'utf8');
-fs.writeFileSync(REPO_NOVELS_FILE, JSON.stringify(repoNovels, null, 2) + '\n', 'utf8');
-console.log(`Generated addons/index.json, repo.json (${repoAddons.length}), repo-movies.json (${movieRepoAddons.length}), repo-anime.json (${animeRepoAddons.length}), repo-manga.json (${mangaRepoAddons.length}), repo-novels.json (${novelRepoAddons.length})`);
+console.log(`Generated addons/index.json, repo.json (${repoAddons.length}), repo-movies.json (${movieRepoAddons.length}), repo-anime.json (${animeRepoAddons.length})`);
 

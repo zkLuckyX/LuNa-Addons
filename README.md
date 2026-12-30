@@ -13,22 +13,14 @@ https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/repo.json
 If you only want a specific feed:
 - Movies & series: `https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/repo-movies.json`
 - Anime only: `https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/repo-anime.json`
-- Manga: `https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/repo-manga.json`
-- Novels: `https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/repo-novels.json`
 
 ## What's inside
 
-There are 18 addons right now under `addons/`:
+There are 12 addons right now under `addons/`:
 
 - **hicine** (`1.7`) — Movies, series and anime with episodes, season info, direct links, audio tags, backdrops and skip timings.
 - **moviebox-redesign** (`1.6`) — MovieBox provider with home rows, improved search, multi-season episodes, subtitles and skip timings.
 - **anipm-redesign** (`1.4`) — Anime catalog with season-grouped episodes, sub/dub streams, subtitles and AniSkip timings.
-- **atsu** (`1.6`) — Manga and novel reader with latest, trending and novel lists, chapters, page viewer and text reader (marked NSFW).
-- **mangadex-api** (`2.1`) — Official MangaDex API v5 catalog with 12 feeds, filters, related titles, chapter lists, mirror fallback and data-saver options (22 languages).
-- **asurascans** (`1.2`) — Manhwa and manhua direct from AsuraScans with popular, latest and top-rated rows, chapter lists, direct CDN pages, and proxy fallback.
-- **weebcentral** (`1.1`) — Large manga library from WeebCentral with popular, shounen and seinen rows, clean titles, chapter lists, and proxy fallback.
-- **vortexscans** (`1.1`) — Manga and manhwa from VortexScans with latest, action and fantasy rows, chapter lists, and proxy fallback.
-- **novelbuddy** (`1.1`) — Web novels direct from NovelBuddy with popular, system and cultivation rows, full chapter lists, and clean chapter text.
 - **toonplay** (`1.3`) — Anime, cartoons, movies and series with live home rows, seasons, and direct MP4/HLS/DASH streams.
 - **animerulz** (`1.2`) — Multi-language anime catalog (English, Hindi, Tamil, Telugu) with season lists and embed streams.
 - **reanime** (`1.2`) — Anime shows and movies organized by season and episode with embed servers.
@@ -51,7 +43,7 @@ After changing any manifest or script, run:
 npm run build
 ```
 
-That validates all `manifest.json` files and regenerates `addons/index.json`, `repo.json`, `repo-movies.json`, `repo-anime.json`, `repo-manga.json`, and `repo-novels.json`.
+That validates all `manifest.json` files and regenerates `addons/index.json`, `repo.json`, `repo-movies.json`, and `repo-anime.json`.
 
 If you want to browse the catalog locally in a browser:
 
