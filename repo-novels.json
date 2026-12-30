@@ -2,13 +2,61 @@
   "id": "com.luna.addons.novels",
   "name": "LuNa Novels",
   "description": "Web novels and light novels addon feed for LuNa, maintained by zkLuckyX.",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "manifestVersion": 1,
   "url": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/repo-novels.json",
   "website": "https://github.com/zkLuckyX/LuNa-Addons",
   "generatedAt": "2026-12-30",
   "count": 2,
   "addons": [
+    {
+      "slug": "novelbuddy",
+      "id": "com.luna.addon.novelbuddy",
+      "name": "NovelBuddy",
+      "version": "1.1",
+      "description": "Web novels direct from NovelBuddy with popular, system and cultivation rows, full chapter lists via JSON API, and clean chapter text.",
+      "type": "PROVIDER_REPO",
+      "ecosystem": "luna",
+      "logoUrl": "https://novelbuddy.me/favicon.ico",
+      "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/novelbuddy/manifest.json",
+      "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/novelbuddy/provider.js",
+      "types": [
+        "novel"
+      ],
+      "languages": [
+        "en"
+      ],
+      "capabilities": [
+        "catalog",
+        "meta",
+        "chapters",
+        "pages",
+        "providers"
+      ],
+      "supportsDirectDownload": true,
+      "safetyParam": null,
+      "skipTimings": null,
+      "bytes": 1684,
+      "contentType": "novel",
+      "catalogs": [
+        {
+          "type": "novel",
+          "id": "novelbuddy_popular",
+          "name": "Popular"
+        },
+        {
+          "type": "novel",
+          "id": "novelbuddy_system",
+          "name": "System & LitRPG"
+        },
+        {
+          "type": "novel",
+          "id": "novelbuddy_cultivation",
+          "name": "Cultivation"
+        }
+      ],
+      "format": "js"
+    },
     {
       "slug": "atsu",
       "id": "com.luna.addon.atsu",
@@ -54,54 +102,6 @@
           "type": "novel",
           "id": "atsu_novels",
           "name": "Novels"
-        }
-      ],
-      "format": "js"
-    },
-    {
-      "slug": "novelbuddy",
-      "id": "com.luna.addon.novelbuddy",
-      "name": "NovelBuddy",
-      "version": "1.1",
-      "description": "Web novels direct from NovelBuddy with popular, system and cultivation rows, full chapter lists via JSON API, and clean chapter text.",
-      "type": "PROVIDER_REPO",
-      "ecosystem": "luna",
-      "logoUrl": "https://novelbuddy.me/favicon.ico",
-      "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/novelbuddy/manifest.json",
-      "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/novelbuddy/provider.js",
-      "types": [
-        "novel"
-      ],
-      "languages": [
-        "en"
-      ],
-      "capabilities": [
-        "catalog",
-        "meta",
-        "chapters",
-        "pages",
-        "providers"
-      ],
-      "supportsDirectDownload": true,
-      "safetyParam": null,
-      "skipTimings": null,
-      "bytes": 1684,
-      "contentType": "novel",
-      "catalogs": [
-        {
-          "type": "novel",
-          "id": "novelbuddy_popular",
-          "name": "Popular"
-        },
-        {
-          "type": "novel",
-          "id": "novelbuddy_system",
-          "name": "System & LitRPG"
-        },
-        {
-          "type": "novel",
-          "id": "novelbuddy_cultivation",
-          "name": "Cultivation"
         }
       ],
       "format": "js"

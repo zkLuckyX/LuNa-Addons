@@ -126,7 +126,6 @@
       "Novels"
     ],
     "status": "live",
-    "recommended": true,
     "language": "English",
     "summary": "Read manga, manhwa, and novels from atsu.moe with chapter lists, page viewer, and text reader.",
     "playback": "Manga & Novel reader"
@@ -136,6 +135,7 @@
       "Manga"
     ],
     "status": "live",
+    "recommended": true,
     "language": "Multi-language (22)",
     "summary": "Official MangaDex API v5 catalog with 12 feeds, filters, related titles, chapter lists, and mirror fallback.",
     "playback": "Manga reader"
@@ -172,6 +172,7 @@
       "Novels"
     ],
     "status": "live",
+    "recommended": true,
     "language": "English",
     "summary": "Read web novels, system, and cultivation light novels from NovelBuddy with full chapter text.",
     "playback": "Novel reader"
