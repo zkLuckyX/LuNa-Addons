@@ -27,7 +27,7 @@ function isInsideDir(resolvedPath, baseDir) {
   return resolvedPath === baseDir || resolvedPath.startsWith(baseDir + path.sep);
 }
 
-const PREFERRED_ORDER = ['hicine', 'moviebox-redesign', 'anipm-redesign', 'atsu', 'mangadex-api', 'toonplay', 'animerulz', 'reanime', 'aniyan', 'matchdekho', 'hdhub4u', 'multimovies', 'fourkhdhub', 'vegamovies'];
+const PREFERRED_ORDER = ['hicine', 'moviebox-redesign', 'anipm-redesign', 'atsu', 'mangadex-api', 'asurascans', 'weebcentral', 'vortexscans', 'novelbuddy', 'toonplay', 'animerulz', 'reanime', 'aniyan', 'matchdekho', 'hdhub4u', 'multimovies', 'fourkhdhub', 'vegamovies'];
 
 function loadAddons() {
   const addons = [];
@@ -126,6 +126,8 @@ const server = http.createServer((req, res) => {
     '/download/repo-anime.json': { file: path.resolve('repo-anime.json'), name: 'luna-anime-repo.json', dl: true },
     '/repo-manga.json': { file: path.resolve('repo-manga.json'), name: 'luna-manga-repo.json' },
     '/download/repo-manga.json': { file: path.resolve('repo-manga.json'), name: 'luna-manga-repo.json', dl: true },
+    '/repo-novels.json': { file: path.resolve('repo-novels.json'), name: 'luna-novels-repo.json' },
+    '/download/repo-novels.json': { file: path.resolve('repo-novels.json'), name: 'luna-novels-repo.json', dl: true },
   };
   if (repoRoutes[pathname]) {
     const target = repoRoutes[pathname];

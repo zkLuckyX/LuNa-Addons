@@ -2,12 +2,12 @@
   "id": "com.luna.addons",
   "name": "LuNa Addons",
   "description": "Official LuNa addon catalog for movies, series, anime, manga and live sports, maintained by zkLuckyX.",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "manifestVersion": 1,
   "url": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/repo.json",
   "website": "https://github.com/zkLuckyX/LuNa-Addons",
-  "generatedAt": "2026-12-29",
-  "count": 14,
+  "generatedAt": "2026-12-30",
+  "count": 18,
   "addons": [
     {
       "slug": "hicine",
@@ -140,8 +140,8 @@
       "slug": "atsu",
       "id": "com.luna.addon.atsu",
       "name": "Atsumaru",
-      "version": "1.5",
-      "description": "Manga and novel reader — Atsumaru (atsu.moe) with latest, trending, and binge-worthy catalogs, chapter lists, and page viewer.",
+      "version": "1.6",
+      "description": "Manga and novel reader — Atsumaru (atsu.moe) with latest, trending, and novel catalogs, chapter lists, page viewer, and novel text reader.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/atsu/logo.png",
@@ -164,8 +164,8 @@
       "supportsDirectDownload": true,
       "safetyParam": null,
       "skipTimings": null,
-      "bytes": 1719,
-      "contentType": "manga",
+      "bytes": 1734,
+      "contentType": "novel",
       "catalogs": [
         {
           "type": "manga",
@@ -189,7 +189,7 @@
       "slug": "mangadex-api",
       "id": "com.luna.addon.mangadex-api",
       "name": "MangaDex API",
-      "version": "2.0",
+      "version": "2.1",
       "description": "Full MangaDex v5 client: 12 catalogs, operator search (tags, authors, language, year, status, ratings), multi-language chapter feeds, related titles, statistics, and MangaDex@Home pages with fallback mirrors.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
@@ -306,11 +306,203 @@
       "format": "js"
     },
     {
+      "slug": "asurascans",
+      "id": "com.luna.addon.asurascans",
+      "name": "AsuraScans",
+      "version": "1.2",
+      "description": "Manhwa and manhua direct from AsuraScans with popular, latest and top-rated rows, chapter lists, recommendations, direct CDN pages, and proxy fallback.",
+      "type": "PROVIDER_REPO",
+      "ecosystem": "luna",
+      "logoUrl": "https://asurascans.com/favicon.ico",
+      "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/asurascans/manifest.json",
+      "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/asurascans/provider.js",
+      "types": [
+        "manga"
+      ],
+      "languages": [
+        "en"
+      ],
+      "capabilities": [
+        "catalog",
+        "meta",
+        "chapters",
+        "pages",
+        "providers"
+      ],
+      "supportsDirectDownload": true,
+      "safetyParam": null,
+      "skipTimings": null,
+      "bytes": 1703,
+      "contentType": "manga",
+      "catalogs": [
+        {
+          "type": "manga",
+          "id": "asurascans_popular",
+          "name": "Popular"
+        },
+        {
+          "type": "manga",
+          "id": "asurascans_latest",
+          "name": "Latest Updates"
+        },
+        {
+          "type": "manga",
+          "id": "asurascans_top",
+          "name": "Top Rated"
+        }
+      ],
+      "format": "js"
+    },
+    {
+      "slug": "weebcentral",
+      "id": "com.luna.addon.weebcentral",
+      "name": "WeebCentral",
+      "version": "1.1",
+      "description": "Large manga library from WeebCentral with popular, shounen and seinen rows, clean titles, chapter lists, direct CDN pages, and proxy fallback.",
+      "type": "PROVIDER_REPO",
+      "ecosystem": "luna",
+      "logoUrl": "https://weebcentral.com/favicon.ico",
+      "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/weebcentral/manifest.json",
+      "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/weebcentral/provider.js",
+      "types": [
+        "manga"
+      ],
+      "languages": [
+        "en"
+      ],
+      "capabilities": [
+        "catalog",
+        "meta",
+        "chapters",
+        "pages",
+        "providers"
+      ],
+      "supportsDirectDownload": true,
+      "safetyParam": null,
+      "skipTimings": null,
+      "bytes": 1712,
+      "contentType": "manga",
+      "catalogs": [
+        {
+          "type": "manga",
+          "id": "weebcentral_popular",
+          "name": "Popular"
+        },
+        {
+          "type": "manga",
+          "id": "weebcentral_shounen",
+          "name": "Shounen"
+        },
+        {
+          "type": "manga",
+          "id": "weebcentral_seinen",
+          "name": "Seinen"
+        }
+      ],
+      "format": "js"
+    },
+    {
+      "slug": "vortexscans",
+      "id": "com.luna.addon.vortexscans",
+      "name": "VortexScans",
+      "version": "1.1",
+      "description": "Manga and manhwa from VortexScans with latest, action and fantasy rows, chapter lists, direct HTML page extraction, and proxy fallback.",
+      "type": "PROVIDER_REPO",
+      "ecosystem": "luna",
+      "logoUrl": "https://vortexscans.org/favicon.ico",
+      "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/vortexscans/manifest.json",
+      "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/vortexscans/provider.js",
+      "types": [
+        "manga"
+      ],
+      "languages": [
+        "en"
+      ],
+      "capabilities": [
+        "catalog",
+        "meta",
+        "chapters",
+        "pages",
+        "providers"
+      ],
+      "supportsDirectDownload": true,
+      "safetyParam": null,
+      "skipTimings": null,
+      "bytes": 1708,
+      "contentType": "manga",
+      "catalogs": [
+        {
+          "type": "manga",
+          "id": "vortexscans_latest",
+          "name": "Latest Updates"
+        },
+        {
+          "type": "manga",
+          "id": "vortexscans_action",
+          "name": "Action"
+        },
+        {
+          "type": "manga",
+          "id": "vortexscans_fantasy",
+          "name": "Fantasy"
+        }
+      ],
+      "format": "js"
+    },
+    {
+      "slug": "novelbuddy",
+      "id": "com.luna.addon.novelbuddy",
+      "name": "NovelBuddy",
+      "version": "1.1",
+      "description": "Web novels direct from NovelBuddy with popular, system and cultivation rows, full chapter lists via JSON API, and clean chapter text.",
+      "type": "PROVIDER_REPO",
+      "ecosystem": "luna",
+      "logoUrl": "https://novelbuddy.me/favicon.ico",
+      "manifestUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/novelbuddy/manifest.json",
+      "providerUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/novelbuddy/provider.js",
+      "types": [
+        "novel"
+      ],
+      "languages": [
+        "en"
+      ],
+      "capabilities": [
+        "catalog",
+        "meta",
+        "chapters",
+        "pages",
+        "providers"
+      ],
+      "supportsDirectDownload": true,
+      "safetyParam": null,
+      "skipTimings": null,
+      "bytes": 1684,
+      "contentType": "novel",
+      "catalogs": [
+        {
+          "type": "novel",
+          "id": "novelbuddy_popular",
+          "name": "Popular"
+        },
+        {
+          "type": "novel",
+          "id": "novelbuddy_system",
+          "name": "System & LitRPG"
+        },
+        {
+          "type": "novel",
+          "id": "novelbuddy_cultivation",
+          "name": "Cultivation"
+        }
+      ],
+      "format": "js"
+    },
+    {
       "slug": "toonplay",
       "id": "com.luna.addon.toonplay",
       "name": "ToonPlay",
-      "version": "1.2",
-      "description": "Anime, cartoons, and movies from toonplay.in with real seasons, episodes, and direct MP4 streams.",
+      "version": "1.3",
+      "description": "Anime, cartoons, and movies from toonplay.in with live catalog rows, real seasons, episodes, and direct MP4/HLS/DASH streams.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://toonplay.in/images/logo.webp",
@@ -336,7 +528,7 @@
       "supportsDirectDownload": true,
       "safetyParam": null,
       "skipTimings": null,
-      "bytes": 1400,
+      "bytes": 1428,
       "catalogs": [
         {
           "type": "anime",
@@ -350,8 +542,8 @@
       "slug": "animerulz",
       "id": "com.luna.addon.animerulz",
       "name": "Animerulz",
-      "version": "1.1",
-      "description": "Multi-language anime catalog with episode lists and direct streams from animerulz.co.in.",
+      "version": "1.2",
+      "description": "Multi-language anime and cartoon catalog with season-grouped episodes and sub/dub server streams for AnimeRulz.",
       "type": "PROVIDER_REPO",
       "ecosystem": "luna",
       "logoUrl": "https://animerulz.co.in/animerulz-logo.webp",
@@ -375,7 +567,7 @@
       "supportsDirectDownload": true,
       "safetyParam": null,
       "skipTimings": null,
-      "bytes": 1351,
+      "bytes": 1374,
       "catalogs": [
         {
           "type": "anime",

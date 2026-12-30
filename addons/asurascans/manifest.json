@@ -1,0 +1,63 @@
+{
+  "id": "com.luna.addon.asurascans",
+  "name": "AsuraScans",
+  "version": "1.2",
+  "description": "Manhwa and manhua direct from AsuraScans with popular, latest and top-rated rows, chapter lists, recommendations, direct CDN pages, and proxy fallback.",
+  "type": "PROVIDER_REPO",
+  "ecosystem": "luna",
+  "baseUrl": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/asurascans",
+  "websiteUrl": "https://asurascans.com",
+  "logoUrl": "https://asurascans.com/favicon.ico",
+  "defaultReferer": "https://asurascans.com/",
+  "defaultOrigin": "https://asurascans.com",
+  "contentType": "manga",
+  "types": [
+    "manga"
+  ],
+  "catalogs": [
+    {
+      "type": "manga",
+      "id": "asurascans_popular",
+      "name": "Popular"
+    },
+    {
+      "type": "manga",
+      "id": "asurascans_latest",
+      "name": "Latest Updates"
+    },
+    {
+      "type": "manga",
+      "id": "asurascans_top",
+      "name": "Top Rated"
+    }
+  ],
+  "capabilities": [
+    "catalog",
+    "meta",
+    "chapters",
+    "pages",
+    "providers"
+  ],
+  "providers": [
+    {
+      "id": "asurascans",
+      "name": "AsuraScans",
+      "types": [
+        "manga"
+      ],
+      "languages": [
+        "en"
+      ],
+      "url": "https://raw.githubusercontent.com/zkLuckyX/LuNa-Addons/main/addons/asurascans/provider.js",
+      "format": "js",
+      "logo": "https://asurascans.com/favicon.ico",
+      "description": "Direct AsuraScans catalog with chapter lists, direct CDN pages, and proxy fallback.",
+      "enabled": true,
+      "isNsfw": false,
+      "defaultReferer": "https://asurascans.com/",
+      "defaultOrigin": "https://asurascans.com"
+    }
+  ],
+  "supportsDirectDownload": true,
+  "isNsfw": false
+}
